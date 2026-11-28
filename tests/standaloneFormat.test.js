@@ -1,6 +1,7 @@
+import { readFile } from "node:fs/promises";
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildStandaloneHtml, extractSheetFromImport, preserveExistingAbilityLists } from "../src/standaloneFormat.js";
+import { buildStandaloneHtml, extractSheetFromImport, parseExchangeTags, preserveExistingAbilityLists } from "../src/standaloneFormat.js";
 
 const template = `<!doctype html><html><head><title>Ficha A&A</title></head><body><main id="app" class="sheet-page not-ready"><header><button id="reset-sheet">Opções</button></header><div class="sheet-actions"><button>Initiative</button></div><button id="toggle-token-name">Ocultar nome</button><dialog id="sheet-options-dialog"><button>Exportar</button></dialog><dialog id="reset-sheet-dialog">Reset</dialog><dialog id="delete-token-dialog">Delete</dialog><input id="import-sheet-file" type="file"><form id="sheet-form"></form><section class="notice" id="notice">Conectando…</section></main><script type="module" src="./src/sheet.js"></script></body></html>`;
 
@@ -94,4 +95,65 @@ test("import recovers legacy power and ritual arrays stored outside a nested she
   const imported = extractSheetFromImport(legacyWrapped, "Ficha-Ana.json");
   assert.equal(imported.powers[0].name, "Poder");
   assert.equal(imported.rituals[0].name, "Ritual");
+});
+
+
+test("imports an individual character exported by A&A Fichas, preserving identity, category, tags and formulas", () => {
+  const siteExport = {
+    format: "aa-fichas-character",
+    version: 1,
+    character: {
+      name: "Corvo",
+      kind: "threat",
+      tags: ["Campanha A", "NPC"],
+      sheetData: {
+        characterName: "Corvo",
+        fullName: "Nome Civil Completo",
+        powers: [],
+        rituals: [],
+        inventory: [{ id: "armor-1", category: "armor", armorKind: "armadura", equipped: true, evasionBase: "3 + Agilidade", protectionBase: "Fortitude" }],
+      },
+    },
+  };
+  const imported = extractSheetFromImport(JSON.stringify(siteExport), "corvo.aaficha.json");
+  assert.equal(imported.characterName, "Corvo");
+  assert.equal(imported.fullName, "Nome Civil Completo");
+  assert.equal(imported.characterKind, "threat");
+  assert.deepEqual(imported.exchangeTags, ["Campanha A", "NPC"]);
+  assert.equal(imported.inventory[0].evasionBase, "3 + Agilidade");
+  assert.equal(imported.inventory[0].protectionBase, "Fortitude");
+  assert.deepEqual(imported.__abilityListsEdited, ["powers", "rituals"]);
+});
+
+test("imports a one-character A&A Fichas library backup", () => {
+  const fullBackup = {
+    format: "aa-fichas-backup",
+    version: 1,
+    characters: [{
+      id: "site-id",
+      name: "Agente",
+      kind: "agent",
+      tags: ["Equipe"],
+      sheetData: { characterName: "Agente", fullName: "Nome Completo", powers: [], rituals: [] },
+    }],
+    folders: [],
+  };
+  const imported = extractSheetFromImport(JSON.stringify(fullBackup), "backup.json");
+  assert.equal(imported.fullName, "Nome Completo");
+  assert.deepEqual(imported.exchangeTags, ["Equipe"]);
+});
+
+
+test("normalizes editable exchange tags separated by commas, semicolons or line breaks", () => {
+  assert.deepEqual(parseExchangeTags("Campanha A, NPC; Investigador\nNPC"), ["Campanha A", "NPC", "Investigador"]);
+  assert.deepEqual(parseExchangeTags(" , ; "), []);
+});
+
+
+test("Owlbear identity form exposes full name, identification, category and editable tags", async () => {
+  const html = await readFile(new URL("../sheet.html", import.meta.url), "utf8");
+  assert.match(html, /id="character-full-name"/);
+  assert.match(html, /<span>Identificação<\/span>/);
+  assert.match(html, /id="character-kind"/);
+  assert.match(html, /id="character-tags"/);
 });

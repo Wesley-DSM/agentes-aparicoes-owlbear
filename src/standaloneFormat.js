@@ -1,5 +1,11 @@
 const FORMAT_NAME = "agentes-aparicoes-sheet";
 
+export function parseExchangeTags(value) {
+  return [...new Set(String(value ?? "").split(/[,;\n]/)
+    .map((tag) => tag.trim().slice(0, 35))
+    .filter(Boolean))].slice(0, 30);
+}
+
 function safeJson(value) {
   return JSON.stringify(value, null, 2)
     .replaceAll("&", "\\u0026")
@@ -55,27 +61,62 @@ export function extractSheetFromImport(text, filename = "") {
     parsed = JSON.parse(text);
   }
 
-  const nestedSheet = parsed?.sheet && typeof parsed.sheet === "object" && !Array.isArray(parsed.sheet)
-    ? parsed.sheet
-    : null;
-  const candidate = nestedSheet ? { ...nestedSheet } : { ...parsed };
-  // Some legacy wrappers stored ability lists beside the nested `sheet` object.
-  // Recover those lists when the nested object omitted the properties entirely.
-  for (const field of ["powers", "rituals"]) {
-    if (!Object.prototype.hasOwnProperty.call(candidate, field) && Array.isArray(parsed?.[field])) {
-      candidate[field] = parsed[field];
+  let candidate;
+  let explicitlyCompleteLists = false;
+
+  if (parsed?.format === "aa-fichas-character" && parsed.version === 1 && parsed.character && typeof parsed.character === "object") {
+    const character = parsed.character;
+    const sheetData = character.sheetData && typeof character.sheetData === "object" && !Array.isArray(character.sheetData)
+      ? character.sheetData : {};
+    candidate = {
+      ...sheetData,
+      characterName: String(sheetData.characterName || character.name || "Personagem"),
+      fullName: String(sheetData.fullName ?? ""),
+      characterKind: character.kind === "threat" ? "threat" : "agent",
+      exchangeTags: Array.isArray(character.tags) ? character.tags : (Array.isArray(sheetData.exchangeTags) ? sheetData.exchangeTags : []),
+    };
+    explicitlyCompleteLists = Array.isArray(sheetData.powers) && Array.isArray(sheetData.rituals);
+  } else if (parsed?.format === "aa-fichas-backup" && parsed.version === 1 && Array.isArray(parsed.characters)) {
+    if (parsed.characters.length !== 1) {
+      throw new Error("Este backup contém mais de um personagem. Exporte uma ficha individual em A&A Fichas para importá-la neste token.");
+    }
+    const character = parsed.characters[0];
+    const sheetData = character?.sheetData && typeof character.sheetData === "object" && !Array.isArray(character.sheetData)
+      ? character.sheetData : {};
+    candidate = {
+      ...sheetData,
+      characterName: String(sheetData.characterName || character?.name || "Personagem"),
+      fullName: String(sheetData.fullName ?? ""),
+      characterKind: character?.kind === "threat" ? "threat" : "agent",
+      exchangeTags: Array.isArray(character?.tags) ? character.tags : (Array.isArray(sheetData.exchangeTags) ? sheetData.exchangeTags : []),
+    };
+    explicitlyCompleteLists = Array.isArray(sheetData.powers) && Array.isArray(sheetData.rituals);
+  } else {
+    const nestedSheet = parsed?.sheet && typeof parsed.sheet === "object" && !Array.isArray(parsed.sheet)
+      ? parsed.sheet
+      : null;
+    candidate = nestedSheet ? { ...nestedSheet } : { ...parsed };
+    // Some legacy wrappers stored ability lists beside the nested `sheet` object.
+    // Recover those lists when the nested object omitted the properties entirely.
+    for (const field of ["powers", "rituals"]) {
+      if (!Object.prototype.hasOwnProperty.call(candidate, field) && Array.isArray(parsed?.[field])) {
+        candidate[field] = parsed[field];
+      }
     }
   }
+
   if (!candidate || typeof candidate !== "object" || Array.isArray(candidate)) {
     throw new Error("O arquivo não contém uma ficha válida.");
   }
-  const recognizedFields = ["characterName", "skills", "inventory", "powers", "rituals", "resourceOneNormal", "resourceTwoNormal", "evasion", "protection", "conviction"];
+  const recognizedFields = ["characterName", "fullName", "skills", "inventory", "powers", "rituals", "resourceOneNormal", "resourceTwoNormal", "evasion", "protection", "conviction"];
   if (!recognizedFields.some((key) => Object.prototype.hasOwnProperty.call(candidate, key))) {
     throw new Error("Este arquivo não parece ser uma ficha exportada de Agentes & Aparições.");
   }
-  const editedLists = Array.isArray(parsed?.abilityListsEdited)
-    ? parsed.abilityListsEdited.filter((key) => key === "powers" || key === "rituals")
-    : [];
+  const editedLists = explicitlyCompleteLists
+    ? ["powers", "rituals"]
+    : (Array.isArray(parsed?.abilityListsEdited)
+      ? parsed.abilityListsEdited.filter((key) => key === "powers" || key === "rituals")
+      : []);
   return { ...candidate, __abilityListsEdited: editedLists };
 }
 

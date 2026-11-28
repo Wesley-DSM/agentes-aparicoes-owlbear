@@ -25,7 +25,7 @@ test("damage breakdown dialog is connected to a clickable roll-history damage ti
 test("equipment cards reuse the shared trait class for weapon and armor values", () => {
   const sheet = read("../src/sheet.js");
   assert.match(sheet, /className = "ability-trait"/);
-  assert.match(sheet, /Evasão \$\{item\.evasionBase\} \+ Agilidade/);
+  assert.match(sheet, /Evasão \$\{item\.evasionBase\}.*equipmentFormulaUsesSkill/s);
   assert.match(sheet, /Defesa ativa: EVA/);
   const styles = read("../src/style.css");
   assert.match(styles, /border-radius: var\(--aa-equipment-damage-radius,\s*25%\)/);
@@ -36,7 +36,7 @@ test("standalone equipment treats Sem Armadura like an ordinary armor item", () 
   const runtime = read("../src/standalone-runtime.js");
   assert.doesNotMatch(runtime, /defaultEquipmentKey === "no-armor"\) \{ const badge/);
   assert.doesNotMatch(runtime, /if \(item\.defaultEquipmentKey === "no-armor"\) return/);
-  assert.match(runtime, /Evasão \$\{item\.evasionBase\} \+ Agilidade/);
+  assert.match(runtime, /Evasão \$\{item\.evasionBase\}.*formulaUsesSkill/s);
 });
 
 
@@ -61,4 +61,24 @@ test("sheet startup includes a loading watchdog and a visible failure state", ()
   assert.match(html, /classList\.remove\("not-ready"\)/);
   assert.match(sheet, /withTimeout\(OBR\.player\.getRole\(\)/);
   assert.match(sheet, /selectedName\.textContent = "Falha ao carregar"/);
+});
+
+test("the standalone HTML runtime preserves and evaluates the same textual defense formulas as the extension", () => {
+  const runtime = read("../src/standalone-runtime.js");
+  assert.match(runtime, /function evaluateDefenseFormula\(value, skills, fallback = 0\)/);
+  assert.match(runtime, /function formulaUsesSkill\(value\)/);
+  assert.match(runtime, /evasionBase: hasBases \? String\(item\.evasionBase/);
+  assert.match(runtime, /const addsAgility = !\(body && formulaUsesSkill\(evasionFormula\)\)/);
+  assert.match(runtime, /const addsFortitude = !\(body && formulaUsesSkill\(protectionFormula\)\)/);
+});
+
+test("Owlbear JSON interchange export includes the shared one-character format", () => {
+  const sheet = read("../src/sheet.js");
+  const html = read("../sheet.html");
+  assert.match(sheet, /format: "aa-fichas-character"/);
+  assert.match(sheet, /version: 1/);
+  assert.match(sheet, /sheetData: sheet/);
+  assert.match(html, /id="sheet-option-export-json"/);
+  assert.match(html, /id="character-full-name"/);
+  assert.match(html, /id="character-kind"/);
 });

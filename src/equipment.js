@@ -1,3 +1,5 @@
+import { ALL_SKILLS } from "./skills.js";
+
 export const EQUIPMENT_CATEGORIES = Object.freeze(["weapon", "armor", "supply"]);
 
 export function createDefaultEquipment() {
@@ -40,8 +42,8 @@ export function normalizeEquipment(items) {
       damage: String(item.damage ?? "").slice(0, 100),
       critical: String(item.critical ?? "").slice(0, 30),
       armorKind,
-      evasionBase: hasBaseValues ? signedInteger(item.evasionBase) : (item.defaultEquipmentKey === "no-armor" ? 4 : 4 + legacyEvasion),
-      protectionBase: hasBaseValues ? signedInteger(item.protectionBase) : (item.defaultEquipmentKey === "no-armor" ? 0 : legacyProtection),
+      evasionBase: hasBaseValues ? String(item.evasionBase ?? "").slice(0, 100) : String(item.defaultEquipmentKey === "no-armor" ? 4 : 4 + legacyEvasion),
+      protectionBase: hasBaseValues ? String(item.protectionBase ?? "").slice(0, 100) : String(item.defaultEquipmentKey === "no-armor" ? 0 : legacyProtection),
       evasionBonus: legacyEvasion,
       protectionBonus: legacyProtection,
       activeEvasion: signedInteger(item.activeEvasion),
@@ -81,6 +83,36 @@ export function getSkillRank(skills, id) {
   return Number.isFinite(value) ? Math.max(1, Math.min(5, value)) : 1;
 }
 
+function normalizeFormulaText(value) {
+  return String(value ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("pt-BR");
+}
+
+function formulaUsesSkill(value) {
+  const normalized = normalizeFormulaText(value);
+  return ALL_SKILLS.some((skill) => [skill.name, skill.id].some((name) => {
+    const key = normalizeFormulaText(name).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return new RegExp(`(^|[^a-z0-9])${key}(?=$|[^a-z0-9])`).test(normalized);
+  }));
+}
+
+function evaluateDefenseFormula(value, skills, fallback = 0) {
+  const original = String(value ?? "").trim();
+  if (!original) return fallback;
+  let expression = normalizeFormulaText(original);
+  for (const skill of ALL_SKILLS) {
+    const rank = getSkillRank(skills, skill.id);
+    for (const name of [skill.name, skill.id]) {
+      const key = normalizeFormulaText(name).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      expression = expression.replace(new RegExp(`(^|[^a-z0-9])${key}(?=$|[^a-z0-9])`, "g"), (_match, prefix) => `${prefix}${rank}`);
+    }
+  }
+  expression = expression.replace(/\s+/g, "");
+  if (!/^[+-]?\d+(?:\.\d+)?(?:[+-]\d+(?:\.\d+)?)*$/.test(expression)) return fallback;
+  const terms = expression.match(/[+-]?\d+(?:\.\d+)?/g) ?? [];
+  const result = terms.reduce((sum, term) => sum + Number(term), 0);
+  return Number.isFinite(result) ? Math.round(result) : fallback;
+}
+
 export function calculateDefenses({
   skills = [], inventory = [], defenseActive = false, defletirActive = false, apararActive = false,
 } = {}) {
@@ -90,12 +122,13 @@ export function calculateDefenses({
   // Defletir/Aparar are global reaction choices. Their values are gathered only
   // from currently equipped weapons, armor, and shields when the matching action is active.
   const equippedDefensiveItems = items.filter((item) => item?.equipped && (item.category === "weapon" || item.category === "armor"));
-  const armorBaseEvasion = equippedArmor.length
-    ? signedInteger(equippedArmor[equippedArmor.length - 1].evasionBase ?? (4 + signedInteger(equippedArmor[equippedArmor.length - 1].evasionBonus)))
-    : 4;
-  const armorBaseProtection = equippedArmor.length
-    ? signedInteger(equippedArmor[equippedArmor.length - 1].protectionBase ?? signedInteger(equippedArmor[equippedArmor.length - 1].protectionBonus))
-    : 0;
+  const selectedArmor = equippedArmor[equippedArmor.length - 1];
+  const evasionFormula = selectedArmor?.evasionBase ?? (selectedArmor ? 4 + signedInteger(selectedArmor.evasionBonus) : "4");
+  const protectionFormula = selectedArmor?.protectionBase ?? (selectedArmor ? signedInteger(selectedArmor.protectionBonus) : "0");
+  const armorBaseEvasion = evaluateDefenseFormula(evasionFormula, skills, 4);
+  const armorBaseProtection = evaluateDefenseFormula(protectionFormula, skills, 0);
+  const evasionIncludesAgility = Boolean(selectedArmor) && formulaUsesSkill(evasionFormula);
+  const protectionIncludesFortitude = Boolean(selectedArmor) && formulaUsesSkill(protectionFormula);
   const shieldEvasion = equippedShields.reduce((sum, item) => sum + signedInteger(item.evasionBonus), 0);
   const shieldProtection = equippedShields.reduce((sum, item) => sum + signedInteger(item.protectionBonus), 0);
   const activeEvasion = defenseActive
@@ -110,8 +143,8 @@ export function calculateDefenses({
   const apararBonus = apararActive
     ? equippedDefensiveItems.reduce((sum, item) => sum + signedInteger(item.aparar ?? item.reactionProtection), 0)
     : 0;
-  const evasion = armorBaseEvasion + getSkillRank(skills, "agilidade") + shieldEvasion + activeEvasion + defletirBonus;
-  const protection = armorBaseProtection + getSkillRank(skills, "fortitude") + shieldProtection + activeProtection + apararBonus;
+  const evasion = armorBaseEvasion + (evasionIncludesAgility ? 0 : getSkillRank(skills, "agilidade")) + shieldEvasion + activeEvasion + defletirBonus;
+  const protection = armorBaseProtection + (protectionIncludesFortitude ? 0 : getSkillRank(skills, "fortitude")) + shieldProtection + activeProtection + apararBonus;
   const conviction = getSkillRank(skills, "vontade");
   return { evasion, protection, conviction };
 }

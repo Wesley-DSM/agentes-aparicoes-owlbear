@@ -126,3 +126,39 @@ test("damage breakdown shows rolled dice individually and retains subtraction si
     { label: "Força", value: 4, sign: 1 },
   ]);
 });
+
+
+test("defense formulas preserve skill expressions and avoid adding the skill twice", () => {
+  const inventory = [{
+    id: "armor-formula",
+    category: "armor",
+    armorKind: "armadura",
+    equipped: true,
+    evasionBase: "3 + Agilidade",
+    protectionBase: "1 + Fortitude",
+  }];
+  const normalized = normalizeEquipment(inventory, true);
+  assert.equal(normalized[0].evasionBase, "3 + Agilidade");
+  assert.equal(normalized[0].protectionBase, "1 + Fortitude");
+  assert.deepEqual(calculateDefenses({ skills, inventory: normalized }), {
+    evasion: 6,
+    protection: 3,
+    conviction: 4,
+  });
+});
+
+test("defense formulas accept skill identifiers and signed arithmetic", () => {
+  const inventory = [{
+    id: "armor-formula-id",
+    category: "armor",
+    armorKind: "armadura",
+    equipped: true,
+    evasionBase: "2 + agilidade - 1",
+    protectionBase: "fortitude + 1",
+  }];
+  assert.deepEqual(calculateDefenses({ skills, inventory }), {
+    evasion: 4,
+    protection: 3,
+    conviction: 4,
+  });
+});

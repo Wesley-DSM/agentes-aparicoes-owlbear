@@ -10,7 +10,7 @@ import { calculateDefenses, evaluateSkillTest, initializeEquipment, normalizeEqu
 import sheetTemplate from "../sheet.html?raw";
 import sheetStyles from "./style.css?inline";
 import standaloneRuntime from "./standalone-runtime.js?raw";
-import { buildStandaloneHtml, extractSheetFromImport, preserveExistingAbilityLists } from "./standaloneFormat.js";
+import { buildStandaloneHtml, extractSheetFromImport, parseExchangeTags, preserveExistingAbilityLists } from "./standaloneFormat.js";
 
 const EXTENSION_ID = "com.agentesaparicoes.character-sheet";
 const SHEET_KEY = `${EXTENSION_ID}/sheet`;
@@ -35,6 +35,7 @@ const sheetOptionDeleteButton = el("sheet-option-delete");
 const sheetOptionClearButton = el("sheet-option-clear");
 const sheetOptionImportButton = el("sheet-option-import");
 const sheetOptionExportButton = el("sheet-option-export");
+const sheetOptionExportJsonButton = el("sheet-option-export-json");
 const importSheetFileInput = el("import-sheet-file");
 const resetSheetDialog = el("reset-sheet-dialog");
 const confirmResetSheetButton = el("confirm-reset-sheet");
@@ -174,6 +175,11 @@ function normalizeSheet(sheet, fallbackName = "") {
   } : null;
   const normalized = {
     characterName: String(sheet.characterName ?? fallbackName).trim() || fallbackName || "Personagem",
+    fullName: String(sheet.fullName ?? "").trim().slice(0, 140),
+    characterKind: sheet.characterKind === "threat" ? "threat" : "agent",
+    exchangeTags: Array.isArray(sheet.exchangeTags)
+      ? [...new Set(sheet.exchangeTags.filter((tag) => typeof tag === "string").map((tag) => tag.trim().slice(0, 35)).filter(Boolean))].slice(0, 30)
+      : [],
     characterClass: String(sheet.characterClass ?? ""),
     organization: String(sheet.organization ?? ""),
     occupation: String(sheet.occupation ?? "").trim(),
@@ -212,6 +218,9 @@ function readSheet(token) {
   return normalizeSheet(
     {
       characterName: saved?.characterName ?? token?.name ?? "",
+      fullName: saved?.fullName ?? "",
+      characterKind: saved?.characterKind ?? "agent",
+      exchangeTags: saved?.exchangeTags ?? [],
       characterClass: saved?.characterClass ?? "",
       organization: saved?.organization ?? "",
       occupation: saved?.occupation ?? "",
@@ -263,6 +272,9 @@ function readSheetFromForm(token) {
   return normalizeSheet(
     {
       characterName: el("character-name").value.trim() || token?.name || "Personagem",
+      fullName: el("character-full-name").value.trim(),
+      characterKind: el("character-kind").value === "threat" ? "threat" : "agent",
+      exchangeTags: parseExchangeTags(el("character-tags").value),
       characterClass: el("character-class").value,
       organization: el("character-organization").value,
       occupation: el("character-occupation").value.trim(),
@@ -533,6 +545,14 @@ function signedLabel(value, label) {
   return `${label} ${number > 0 ? "+" : ""}${number}`;
 }
 
+function equipmentFormulaUsesSkill(value) {
+  const normalized = String(value ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("pt-BR");
+  return ALL_SKILLS.some((skill) => [skill.name, skill.id].some((name) => {
+    const key = String(name).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("pt-BR").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return new RegExp(`(^|[^a-z0-9])${key}(?=$|[^a-z0-9])`).test(normalized);
+  }));
+}
+
 function renderInventory(items) {
   const listByCategory = {
     weapon: el("weapons-list"),
@@ -592,7 +612,7 @@ function renderInventory(items) {
         const signed = (value) => `${Number(value) > 0 ? "+" : ""}${Number(value) || 0}`;
         const values = item.armorKind === "escudo"
           ? [`Evasão ${signed(item.evasionBonus)}`, `Proteção ${signed(item.protectionBonus)}`, `Defesa ativa: EVA ${signed(item.activeEvasion)}`, `Defesa ativa: PRO ${signed(item.activeProtection)}`]
-          : [`Evasão ${item.evasionBase} + Agilidade`, `Proteção ${item.protectionBase} + Fortitude`, `Defesa ativa: EVA ${signed(item.activeEvasion)}`, `Defesa ativa: PRO ${signed(item.activeProtection)}`];
+          : [`Evasão ${item.evasionBase}${equipmentFormulaUsesSkill(item.evasionBase) ? "" : " + Agilidade"}`, `Proteção ${item.protectionBase}${equipmentFormulaUsesSkill(item.protectionBase) ? "" : " + Fortitude"}`, `Defesa ativa: EVA ${signed(item.activeEvasion)}`, `Defesa ativa: PRO ${signed(item.activeProtection)}`];
         for (const traitText of values) {
           const trait = document.createElement("span");
           trait.className = "ability-trait";
@@ -785,7 +805,7 @@ function updateArmorEditorLabels(kind = el("equipment-armor-kind")?.value) {
   el("equipment-protection-label").textContent = shield ? "Bônus de Proteção" : "Base de Proteção";
   el("equipment-armor-formula").textContent = shield
     ? "Os bônus do escudo são somados à defesa calculada pela armadura."
-    : "Evasão = base + Agilidade · Proteção = base + Fortitude";
+    : "Use fórmulas como 3 + Agilidade ou Fortitude. Perícias incluídas na fórmula não são somadas novamente.";
 }
 
 function openEquipmentEditor(category, item, { isNew = false } = {}) {
@@ -864,8 +884,8 @@ function saveEquipmentEditor() {
         if (other.id !== item.id && other.category === "armor" && other.armorKind !== "escudo") other.equipped = false;
       }
     }
-    const defenseValueEvasion = Math.max(-99, Math.min(99, Number.parseInt(el("equipment-evasion-bonus").value, 10) || 0));
-    const defenseValueProtection = Math.max(-99, Math.min(99, Number.parseInt(el("equipment-protection-bonus").value, 10) || 0));
+    const defenseValueEvasion = el("equipment-evasion-bonus").value.trim().slice(0, 100) || "0";
+    const defenseValueProtection = el("equipment-protection-bonus").value.trim().slice(0, 100) || "0";
     item = {
       ...item, armorKind, equipped,
       evasionBase: armorKind === "armadura" ? defenseValueEvasion : (item.evasionBase ?? 4),
@@ -1350,6 +1370,9 @@ async function saveResourceSettings() {
 function writeSheetToForm(sheet) {
   dirtyAbilityLists.clear();
   el("character-name").value = sheet.characterName;
+  el("character-full-name").value = sheet.fullName;
+  el("character-kind").value = sheet.characterKind;
+  el("character-tags").value = sheet.exchangeTags.join(", ");
   el("character-class").value = sheet.characterClass;
   el("character-organization").value = sheet.organization;
   el("character-occupation").value = sheet.occupation;
@@ -1854,7 +1877,7 @@ async function exportCurrentSheet() {
     const roomMetadata = await OBR.room.getMetadata();
     const payload = {
       format: "agentes-aparicoes-sheet",
-      formatVersion: 2,
+      formatVersion: 3,
       exportedAt: new Date().toISOString(),
       exportedFrom: "owlbear-extension",
       displaySettings: roomMetadata?.[DISPLAY_SETTINGS_KEY] ?? {},
@@ -1879,6 +1902,58 @@ async function exportCurrentSheet() {
     sheetOptionsDialog.close();
   } catch (error) {
     console.error("A&A: não foi possível exportar a ficha.", error);
+    setNotice("Não foi possível exportar a ficha.", "error");
+  }
+}
+
+async function exportCurrentSheetJson() {
+  if (!activeTokenId || !activeToken || isRestricted()) return;
+  try {
+    await flushPendingSheetSave();
+    const latestItems = await OBR.scene.items.getItems([activeTokenId]);
+    const token = latestItems[0] ?? activeToken;
+    const sheet = readSheetFromForm(token);
+    const now = Date.now();
+    const safeTokenId = String(token.id ?? activeTokenId).replace(/[^a-z0-9_-]/gi, "").slice(0, 100) || "token";
+    const payload = {
+      format: "aa-fichas-character",
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      exportedFrom: "owlbear-extension",
+      character: {
+        id: `owlbear-${safeTokenId}`,
+        name: sheet.characterName,
+        kind: sheet.characterKind,
+        role: sheet.characterClass,
+        organization: sheet.organization,
+        occupation: sheet.occupation,
+        folderId: "",
+        tags: sheet.exchangeTags,
+        archived: false,
+        coverDataUrl: null,
+        coverPosition: { x: 50, y: 50 },
+        coverZoom: 1,
+        coverRotation: 0,
+        coverShape: "square",
+        createdAt: now,
+        updatedAt: now,
+        sortOrder: now,
+        sheetData: sheet,
+      },
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `${sanitizeFilename(sheet.characterName)}.aaficha.json`;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1500);
+    setNotice("Ficha compatível com A&A Fichas exportada. Importe o arquivo JSON na biblioteca do site.", "success");
+    sheetOptionsDialog.close();
+  } catch (error) {
+    console.error("A&A: não foi possível exportar a ficha compatível.", error);
     setNotice("Não foi possível exportar a ficha.", "error");
   }
 }
@@ -1938,6 +2013,7 @@ sheetOptionImportButton.addEventListener("click", () => {
   importSheetFileInput.click();
 });
 sheetOptionExportButton.addEventListener("click", () => void exportCurrentSheet());
+sheetOptionExportJsonButton.addEventListener("click", () => void exportCurrentSheetJson());
 importSheetFileInput.addEventListener("change", () => void importCurrentSheet(importSheetFileInput.files?.[0]));
 cancelResetSheetButton.addEventListener("click", () => resetSheetDialog.close());
 confirmResetSheetButton.addEventListener("click", () => void resetCurrentSheet());
@@ -2126,7 +2202,7 @@ function refreshIdentityPreviews() {
 }
 
 function attachIdentityPreviewFields() {
-  const fieldIds = ["character-name", "character-class", "character-organization", "character-occupation", "character-evolution"];
+  const fieldIds = ["character-full-name", "character-name", "character-kind", "character-tags", "character-class", "character-organization", "character-occupation", "character-evolution"];
   for (const id of fieldIds) {
     const control = el(id);
     const field = control?.closest(".field");

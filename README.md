@@ -1,5 +1,7 @@
 # Agentes & Aparições | Ficha para Owlbear Rodeo
 
+**Versão da extensão:** 1.0.3
+
 ## Instalar no Owlbear Rodeo
 
 **Manifesto da extensão:** [Adicionar Ficha A&A ao Owlbear Rodeo](https://wesley-dsm.github.io/agentes-aparicoes-owlbear/manifest.json)
@@ -16,7 +18,7 @@ Os dados da ficha são salvos nos metadados do token e permanecem associados a e
 
 ## Funções disponíveis
 
-- **Ficha de personagem:** identificação, Classe, Organização, Ocupação, Evolução, Ferimentos, Estresses, defesas, Convicção e 22 perícias.
+- **Ficha de personagem:** Nome completo, Identificação, Categoria (Agente ou Ameaça), Etiquetas, Classe, Organização, Ocupação, Evolução, Ferimentos, Estresses, defesas, Convicção e 22 perícias.
 - **Inventário:** cadastro e edição de armas, armaduras, escudos e suprimentos. Equipamentos podem participar dos cálculos de ataques e defesas.
 - **Poderes e rituais:** registro de habilidades, traços e descrições com formatação e referências a perícias.
 - **Rolagens:** testes de perícia e rolagens de dados compartilhados no CHAT, com DT, rerrolagens e resultados visíveis aos participantes.
@@ -28,11 +30,16 @@ Os dados da ficha são salvos nos metadados do token e permanecem associados a e
 
 ## Exportar e importar fichas
 
-Em **Opções da ficha**, use **Exportar ficha para navegador** para gerar um arquivo HTML independente. Abra esse arquivo em um navegador moderno para consultar e editar os dados do personagem.
+Em **Opções da ficha**, há duas formas de exportação:
 
-Na ficha aberta no navegador, clique em **Salvar**. O navegador baixa um novo arquivo HTML com as alterações, preservando o arquivo original. Para transferir as mudanças de volta ao Owlbear, abra **Opções da ficha → Importar ficha** e selecione o arquivo HTML salvo.
+- **Exportar HTML:** gera um arquivo HTML independente. Abra-o em um navegador moderno para consultar e editar os dados. Na ficha aberta, clique em **Salvar** para baixar o HTML atualizado. Esse HTML pode ser importado novamente no Owlbear e também na biblioteca A&A Fichas.
+- **Exportar para A&A Fichas:** gera um arquivo JSON individual `.aaficha.json`, próprio para transferência entre a extensão e a biblioteca do site.
 
-A ficha independente permite editar os dados do personagem, mas não executa ações que dependem da sala do Owlbear, como rolagens compartilhadas, uso de poderes e rituais no CHAT ou participação na iniciativa. A importação também aceita arquivos JSON exportados por versões anteriores.
+Para importar, use **Opções da ficha → Importar ficha**. A extensão aceita HTML independente do Owlbear, JSON individual `.aaficha.json` exportado pelo site e backup JSON do site contendo exatamente um personagem.
+
+A transferência mantém Nome completo, Identificação, Categoria, Etiquetas (editáveis e separadas por vírgulas), classe, organização, ocupação, evolução, recursos, defesas, perícias, inventário, poderes, rituais, parâmetros, traumas e história. Pastas, arquivamento e imagem de capa da biblioteca são específicos do site; a imagem do token é administrada separadamente pelo Owlbear. Um backup completo do site com vários personagens deve ser dividido em exportações individuais antes de ser importado, pois cada ficha importada é associada ao token atualmente selecionado.
+
+A ficha HTML independente permite editar os dados do personagem, mas não executa ações que dependem da sala do Owlbear, como rolagens compartilhadas, uso de poderes e rituais no CHAT ou participação na iniciativa.
 
 ## Referência e licença
 

@@ -63,6 +63,36 @@
     ];
   }
 
+  function normalizeFormulaText(value) {
+    return String(value ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("pt-BR");
+  }
+
+  function formulaUsesSkill(value) {
+    const normalized = normalizeFormulaText(value);
+    return ALL_SKILLS.some((skill) => [skill.name, skill.id].some((name) => {
+      const key = normalizeFormulaText(name).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      return new RegExp(`(^|[^a-z0-9])${key}(?=$|[^a-z0-9])`).test(normalized);
+    }));
+  }
+
+  function evaluateDefenseFormula(value, skills, fallback = 0) {
+    const original = String(value ?? "").trim();
+    if (!original) return fallback;
+    let expression = normalizeFormulaText(original);
+    for (const skill of ALL_SKILLS) {
+      const rank = rankValue(skills.find((item) => item.id === skill.id)?.rank ?? 1);
+      for (const name of [skill.name, skill.id]) {
+        const key = normalizeFormulaText(name).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        expression = expression.replace(new RegExp(`(^|[^a-z0-9])${key}(?=$|[^a-z0-9])`, "g"), (_match, prefix) => `${prefix}${rank}`);
+      }
+    }
+    expression = expression.replace(/\s+/g, "");
+    if (!/^[+-]?\d+(?:\.\d+)?(?:[+-]\d+(?:\.\d+)?)*$/.test(expression)) return fallback;
+    const terms = expression.match(/[+-]?\d+(?:\.\d+)?/g) ?? [];
+    const result = terms.reduce((sum, term) => sum + Number(term), 0);
+    return Number.isFinite(result) ? Math.round(result) : fallback;
+  }
+
   function normalizeEquipment(items, initialized = false) {
     const result = Array.isArray(items) ? items.filter((item) => item && typeof item === "object").map((item) => {
       const category = ["weapon", "armor", "supply"].includes(item.category) ? item.category : "supply";
@@ -80,8 +110,8 @@
         skill: item.skill === "armas-de-fogo" ? "armas-de-fogo" : "armas-simples",
         damage: String(item.damage ?? "").slice(0, 100), critical: String(item.critical ?? "").slice(0, 30),
         armorKind, equipped: item.equipped === undefined ? category !== "armor" : Boolean(item.equipped),
-        evasionBase: hasBases ? int(item.evasionBase) : (item.defaultEquipmentKey === "no-armor" ? 4 : 4 + int(item.evasionBonus)),
-        protectionBase: hasBases ? int(item.protectionBase) : (item.defaultEquipmentKey === "no-armor" ? 0 : int(item.protectionBonus)),
+        evasionBase: hasBases ? String(item.evasionBase ?? "").slice(0, 100) : String(item.defaultEquipmentKey === "no-armor" ? 4 : 4 + int(item.evasionBonus)),
+        protectionBase: hasBases ? String(item.protectionBase ?? "").slice(0, 100) : String(item.defaultEquipmentKey === "no-armor" ? 0 : int(item.protectionBonus)),
         evasionBonus: int(item.evasionBonus), protectionBonus: int(item.protectionBonus),
         activeEvasion: int(item.activeEvasion), activeProtection: int(item.activeProtection),
         defletir: int(item.defletir ?? item.reactionEvasion), aparar: int(item.aparar ?? item.reactionProtection),
@@ -103,15 +133,19 @@
     const shields = inventory.filter((item) => item.category === "armor" && item.armorKind === "escudo" && item.equipped);
     const equippedReactionGear = inventory.filter((item) => item.equipped && (item.category === "weapon" || item.category === "armor"));
     const body = bodyArmor[bodyArmor.length - 1];
-    const baseEvasion = body ? body.evasionBase : 4;
-    const baseProtection = body ? body.protectionBase : 0;
+    const evasionFormula = body ? body.evasionBase : "4";
+    const protectionFormula = body ? body.protectionBase : "0";
+    const baseEvasion = evaluateDefenseFormula(evasionFormula, skills, 4);
+    const baseProtection = evaluateDefenseFormula(protectionFormula, skills, 0);
+    const addsAgility = !(body && formulaUsesSkill(evasionFormula));
+    const addsFortitude = !(body && formulaUsesSkill(protectionFormula));
     const activeEvasion = defenseActive ? [...bodyArmor, ...shields].reduce((sum, item) => sum + item.activeEvasion, 0) : 0;
     const activeProtection = defenseActive ? [...bodyArmor, ...shields].reduce((sum, item) => sum + item.activeProtection, 0) : 0;
     const defletirBonus = defletirActive ? equippedReactionGear.reduce((sum, item) => sum + item.defletir, 0) : 0;
     const apararBonus = apararActive ? equippedReactionGear.reduce((sum, item) => sum + item.aparar, 0) : 0;
     return {
-      evasion: baseEvasion + rank("agilidade") + shields.reduce((sum, item) => sum + item.evasionBonus, 0) + activeEvasion + defletirBonus,
-      protection: baseProtection + rank("fortitude") + shields.reduce((sum, item) => sum + item.protectionBonus, 0) + activeProtection + apararBonus,
+      evasion: baseEvasion + (addsAgility ? rank("agilidade") : 0) + shields.reduce((sum, item) => sum + item.evasionBonus, 0) + activeEvasion + defletirBonus,
+      protection: baseProtection + (addsFortitude ? rank("fortitude") : 0) + shields.reduce((sum, item) => sum + item.protectionBonus, 0) + activeProtection + apararBonus,
       conviction: rank("vontade"),
     };
   }
@@ -131,6 +165,11 @@
     const inventory = normalizeEquipment(raw.inventory, Boolean(raw.equipmentDefaultsInitialized));
     const normalized = {
       characterName: String(raw.characterName ?? "Personagem").trim() || "Personagem",
+      fullName: String(raw.fullName ?? "").trim().slice(0, 140),
+      characterKind: raw.characterKind === "threat" ? "threat" : "agent",
+      exchangeTags: Array.isArray(raw.exchangeTags)
+        ? [...new Set(raw.exchangeTags.filter((tag) => typeof tag === "string").map((tag) => tag.trim().slice(0, 35)).filter(Boolean))].slice(0, 30)
+        : [],
       characterClass: String(raw.characterClass ?? ""), organization: String(raw.organization ?? ""),
       occupation: String(raw.occupation ?? "").trim().slice(0, 100), evolution: nonNegative(raw.evolution, 1, 100),
       resourceOneNormal: nonNegative(raw.resourceOneNormal ?? raw.resourceOneCurrent, 0), resourceOneChronic: nonNegative(raw.resourceOneChronic, 0),
@@ -510,7 +549,7 @@
           const signed = (value) => `${Number(value) > 0 ? "+" : ""}${Number(value) || 0}`;
           const values = item.armorKind === "escudo"
             ? [`Evasão ${signed(item.evasionBonus)}`, `Proteção ${signed(item.protectionBonus)}`, `Defesa ativa: EVA ${signed(item.activeEvasion)}`, `Defesa ativa: PRO ${signed(item.activeProtection)}`]
-            : [`Evasão ${item.evasionBase} + Agilidade`, `Proteção ${item.protectionBase} + Fortitude`, `Defesa ativa: EVA ${signed(item.activeEvasion)}`, `Defesa ativa: PRO ${signed(item.activeProtection)}`];
+            : [`Evasão ${item.evasionBase}${formulaUsesSkill(item.evasionBase) ? "" : " + Agilidade"}`, `Proteção ${item.protectionBase}${formulaUsesSkill(item.protectionBase) ? "" : " + Fortitude"}`, `Defesa ativa: EVA ${signed(item.activeEvasion)}`, `Defesa ativa: PRO ${signed(item.activeProtection)}`];
           for (const value of values) { const trait = document.createElement("span"); trait.className = "ability-trait"; trait.textContent = value; traits.append(trait); }
           const stack = document.createElement("span"); stack.className = "equipment-card-meta-stack";
           meta.textContent = item.armorKind === "escudo" ? "Escudo" : "Armadura"; stack.append(meta, traits); main.append(title, stack);
@@ -550,7 +589,7 @@
     const shield = kind === "escudo";
     byId("equipment-evasion-label").textContent = shield ? "Bônus de Evasão" : "Base de Evasão";
     byId("equipment-protection-label").textContent = shield ? "Bônus de Proteção" : "Base de Proteção";
-    byId("equipment-armor-formula").textContent = shield ? "Os bônus do escudo são somados às defesas calculadas pela armadura." : "Evasão = base + Agilidade · Proteção = base + Fortitude";
+    byId("equipment-armor-formula").textContent = shield ? "Os bônus do escudo são somados às defesas calculadas pela armadura." : "Use fórmulas como 3 + Agilidade ou Fortitude. Perícias incluídas na fórmula não são somadas novamente.";
   }
 
   function openEquipmentEditor(category, item, { isNew = false } = {}) {
@@ -754,7 +793,8 @@
     nameAppearance = sheet.nameAppearance && typeof sheet.nameAppearance === "object" ? { ...sheet.nameAppearance } : null;
     showTokenName = sheet.showTokenName !== false;
     const values = {
-      "character-name": sheet.characterName, "character-class": sheet.characterClass, "character-organization": sheet.organization,
+      "character-name": sheet.characterName, "character-full-name": sheet.fullName, "character-kind": sheet.characterKind,
+      "character-tags": (sheet.exchangeTags || []).join(", "), "character-class": sheet.characterClass, "character-organization": sheet.organization,
       "character-occupation": sheet.occupation, "character-evolution": sheet.evolution,
       "resource-one-normal": sheet.resourceOneNormal, "resource-one-chronic": sheet.resourceOneChronic,
       "resource-one-unconscious": sheet.resourceOneUnconscious, "resource-one-hurt-at": sheet.resourceOneHurtAt,
@@ -802,6 +842,9 @@
     const rankById = new Map([...byId("skills-list").querySelectorAll("[data-skill-rank]")].map((field) => [field.dataset.skillRank, rankValue(field.value)]));
     return normalizeSheet({
       characterName: byId("character-name").value.trim() || "Personagem",
+      fullName: byId("character-full-name").value.trim(),
+      characterKind: byId("character-kind").value === "threat" ? "threat" : "agent",
+      exchangeTags: [...new Set(String(byId("character-tags").value ?? "").split(/[,;\n]/).map((tag) => tag.trim().slice(0, 35)).filter(Boolean))].slice(0, 30),
       characterClass: byId("character-class").value, organization: byId("character-organization").value,
       occupation: byId("character-occupation").value.trim(), evolution: nonNegative(byId("character-evolution").value, 1, 100),
       resourceOneNormal: nonNegative(byId("resource-one-normal").value), resourceOneChronic: nonNegative(byId("resource-one-chronic").value),
@@ -847,7 +890,7 @@
   function saveHtml() {
     try {
       const sheet = readSheetFromForm();
-      const nextPayload = { ...(originalPayload && typeof originalPayload === "object" ? originalPayload : {}), format: "agentes-aparicoes-sheet", formatVersion: 2, exportedAt: new Date().toISOString(), exportedFrom: "browser-editor", abilityListsEdited: [...editedAbilityLists], sheet };
+      const nextPayload = { ...(originalPayload && typeof originalPayload === "object" ? originalPayload : {}), format: "agentes-aparicoes-sheet", formatVersion: 3, exportedAt: new Date().toISOString(), exportedFrom: "browser-editor", abilityListsEdited: [...editedAbilityLists], sheet };
       let html = `<!doctype html>\n${document.documentElement.outerHTML}`;
       const dataTag = /(<script id="aa-sheet-data" type="application\/json">)[\s\S]*?(<\/script>)/i;
       if (!dataTag.test(html)) throw new Error("Não foi possível encontrar os dados internos da ficha HTML.");
