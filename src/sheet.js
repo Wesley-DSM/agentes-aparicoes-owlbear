@@ -7,10 +7,7 @@ import { resolveInlineRolls } from "./inlineRolls.js";
 import { createThemeController } from "./theme.js";
 import { ALL_SKILLS, SKILL_GROUPS } from "./skills.js";
 import { calculateDefenses, evaluateSkillTest, initializeEquipment, normalizeEquipment, rollDamageExpression } from "./equipment.js";
-import sheetTemplate from "../sheet.html?raw";
-import sheetStyles from "./style.css?inline";
-import standaloneRuntime from "./standalone-runtime.js?raw";
-import { buildStandaloneHtml, extractSheetFromImport, parseExchangeTags, preserveExistingAbilityLists } from "./standaloneFormat.js";
+import { extractSheetFromImport, parseExchangeTags, preserveExistingAbilityLists } from "./standaloneFormat.js";
 
 const EXTENSION_ID = "com.agentesaparicoes.character-sheet";
 const SHEET_KEY = `${EXTENSION_ID}/sheet`;
@@ -34,7 +31,6 @@ const closeSheetOptionsButton = el("close-sheet-options");
 const sheetOptionDeleteButton = el("sheet-option-delete");
 const sheetOptionClearButton = el("sheet-option-clear");
 const sheetOptionImportButton = el("sheet-option-import");
-const sheetOptionExportButton = el("sheet-option-export");
 const sheetOptionExportJsonButton = el("sheet-option-export-json");
 const importSheetFileInput = el("import-sheet-file");
 const resetSheetDialog = el("reset-sheet-dialog");
@@ -1867,45 +1863,6 @@ function sanitizeFilename(value) {
   return safe || "Personagem";
 }
 
-async function exportCurrentSheet() {
-  if (!activeTokenId || !activeToken || isRestricted()) return;
-  try {
-    await flushPendingSheetSave();
-    const latestItems = await OBR.scene.items.getItems([activeTokenId]);
-    const token = latestItems[0] ?? activeToken;
-    const sheet = readSheetFromForm(token);
-    const roomMetadata = await OBR.room.getMetadata();
-    const payload = {
-      format: "agentes-aparicoes-sheet",
-      formatVersion: 3,
-      exportedAt: new Date().toISOString(),
-      exportedFrom: "owlbear-extension",
-      displaySettings: roomMetadata?.[DISPLAY_SETTINGS_KEY] ?? {},
-      sheet,
-    };
-    const standaloneHtml = buildStandaloneHtml({
-      template: sheetTemplate,
-      styles: sheetStyles,
-      runtime: standaloneRuntime,
-      payload,
-    });
-    const blob = new Blob([standaloneHtml], { type: "text/html;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `Ficha-${sanitizeFilename(sheet.characterName)}.html`;
-    document.body.append(link);
-    link.click();
-    link.remove();
-    window.setTimeout(() => URL.revokeObjectURL(url), 1500);
-    setNotice("Ficha HTML editável exportada. Abra no navegador, edite e clique em Salvar para gerar a versão que será importada no Owlbear.", "success");
-    sheetOptionsDialog.close();
-  } catch (error) {
-    console.error("A&A: não foi possível exportar a ficha.", error);
-    setNotice("Não foi possível exportar a ficha.", "error");
-  }
-}
-
 async function exportCurrentSheetJson() {
   if (!activeTokenId || !activeToken || isRestricted()) return;
   try {
@@ -2012,7 +1969,6 @@ sheetOptionImportButton.addEventListener("click", () => {
   sheetOptionsDialog.close();
   importSheetFileInput.click();
 });
-sheetOptionExportButton.addEventListener("click", () => void exportCurrentSheet());
 sheetOptionExportJsonButton.addEventListener("click", () => void exportCurrentSheetJson());
 importSheetFileInput.addEventListener("change", () => void importCurrentSheet(importSheetFileInput.files?.[0]));
 cancelResetSheetButton.addEventListener("click", () => resetSheetDialog.close());

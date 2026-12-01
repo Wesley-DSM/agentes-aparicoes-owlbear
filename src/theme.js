@@ -3,15 +3,15 @@ export const THEME_STORAGE_KEY = `${EXTENSION_ID}/theme`;
 export const THEME_CUSTOMIZATION_KEY = `${EXTENSION_ID}/theme-customization`;
 
 export const DEFAULT_CUSTOM_THEME = Object.freeze({
-  background: "#111111",
-  surface: "#191919",
-  field: "#101010",
-  text: "#f2f2f2",
-  muted: "#a7a7a7",
-  accent: "#a72129",
+  background: "#090909",
+  surface: "#171717",
+  field: "#111111",
+  text: "#eef0f3",
+  muted: "#929ba8",
+  accent: "#e34340",
   accentText: "#ffffff",
-  heading: "#df6c70",
-  border: "#333333",
+  heading: "#e34340",
+  border: "#383838",
   traitBackground: "#f08e8b",
   traitText: "#64181d",
   interfaceHighlight: "#579866",

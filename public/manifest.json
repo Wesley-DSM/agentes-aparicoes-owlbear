@@ -1,6 +1,6 @@
 {
   "name": "Ficha Agentes & Aparições",
-  "version": "1.0.3",
+  "version": "1.0.5",
   "manifest_version": 1,
   "background_url": "/background.html",
   "action": {

@@ -4,9 +4,9 @@ import { DEFAULT_CUSTOM_THEME, normalizeCustomTheme } from "../src/theme.js";
 
 test("personalized theme falls back to the current dark palette", () => {
   const theme = normalizeCustomTheme({});
-  assert.equal(theme.background, "#111111");
-  assert.equal(theme.surface, "#191919");
-  assert.equal(theme.accent, "#a72129");
+  assert.equal(theme.background, "#090909");
+  assert.equal(theme.surface, "#171717");
+  assert.equal(theme.accent, "#e34340");
   assert.equal(theme.traitBackground, "#f08e8b");
   assert.equal(theme.transparency, 0);
   assert.equal(theme.radius, 8);

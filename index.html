@@ -45,19 +45,23 @@
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
           </button>
         </header>
-        <div id="initiative-list" class="initiative-list" aria-live="polite"></div>
-        <div id="initiative-empty" class="initiative-empty">
-          <strong>Nenhum personagem na iniciativa</strong>
+        <div class="initiative-scroll-area">
+          <div id="initiative-list" class="initiative-list" aria-live="polite"></div>
+          <div id="initiative-empty" class="initiative-empty">
+            <strong>Nenhum personagem na iniciativa</strong>
+          </div>
         </div>
-        <div class="round-controls">
-          <button id="previous-turn" class="turn-arrow" type="button" aria-label="Turno anterior" title="Turno anterior">‹</button>
-          <button id="round-button" class="round-button" type="button" aria-expanded="false">Rodada 1</button>
-          <button id="next-turn" class="turn-arrow" type="button" aria-label="Próximo turno" title="Próximo turno">›</button>
+        <div class="initiative-footer">
+          <p id="initiative-notice" class="notice" role="status" aria-live="polite">Carregando iniciativa da sala…</p>
+          <div class="round-controls">
+            <button id="previous-turn" class="turn-arrow" type="button" aria-label="Turno anterior" title="Turno anterior">‹</button>
+            <button id="round-button" class="round-button" type="button" aria-expanded="false">Rodada 1</button>
+            <button id="next-turn" class="turn-arrow" type="button" aria-label="Próximo turno" title="Próximo turno">›</button>
+          </div>
+          <div id="round-actions" class="round-actions" hidden>
+            <button id="reset-rounds" type="button">Resetar rodadas</button>
+          </div>
         </div>
-        <div id="round-actions" class="round-actions" hidden>
-          <button id="reset-rounds" type="button">Resetar rodadas</button>
-        </div>
-        <p id="initiative-notice" class="notice" role="status" aria-live="polite">Carregando iniciativa da sala…</p>
       </section>
 
       <section id="roll-history-view" class="main-tab-panel" hidden>
@@ -229,7 +233,7 @@
           <div class="initiative-skill-color-setting">
             <span>Cor personalizada</span>
             <button id="initiative-skill-color-button" type="button" class="initiative-skill-color-button" aria-label="Escolher cor personalizada para a perícia" title="Escolher cor personalizada"></button>
-            <input id="initiative-skill-color-input" class="initiative-skill-color-input" type="color" value="#a72129" aria-label="Selecionar cor personalizada para a perícia" />
+            <input id="initiative-skill-color-input" class="initiative-skill-color-input" type="color" value="#e34340" aria-label="Selecionar cor personalizada para a perícia" />
           </div>
           <div class="confirm-dialog-actions initiative-skill-dialog-actions">
             <button id="delete-initiative-skill" type="button" class="confirm-cancel initiative-skill-delete" hidden>Remover</button>
@@ -268,15 +272,15 @@
               <div class="theme-preset-actions"><select id="saved-theme-styles" aria-label="Estilos salvos"><option value="">Estilos salvos</option></select><button id="save-custom-theme" class="theme-reset-button" type="button">Salvar estilo</button><button id="reset-custom-theme" class="theme-reset-button" type="button">Restaurar padrão</button></div>
             </div>
             <div class="theme-color-grid">
-              <label class="theme-color-control" for="theme-color-background"><span>Fundo</span><input id="theme-color-background" data-theme-color="background" type="color" value="#111111" /></label>
-              <label class="theme-color-control" for="theme-color-surface"><span>Painéis</span><input id="theme-color-surface" data-theme-color="surface" type="color" value="#191919" /></label>
+              <label class="theme-color-control" for="theme-color-background"><span>Fundo</span><input id="theme-color-background" data-theme-color="background" type="color" value="#090909" /></label>
+              <label class="theme-color-control" for="theme-color-surface"><span>Painéis</span><input id="theme-color-surface" data-theme-color="surface" type="color" value="#171717" /></label>
               <label class="theme-color-control" for="theme-color-field"><span>Campos</span><input id="theme-color-field" data-theme-color="field" type="color" value="#101010" /></label>
-              <label class="theme-color-control" for="theme-color-text"><span>Texto</span><input id="theme-color-text" data-theme-color="text" type="color" value="#f2f2f2" /></label>
-              <label class="theme-color-control" for="theme-color-muted"><span>Texto secundário</span><input id="theme-color-muted" data-theme-color="muted" type="color" value="#a7a7a7" /></label>
-              <label class="theme-color-control" for="theme-color-accent"><span>Destaque</span><input id="theme-color-accent" data-theme-color="accent" type="color" value="#a72129" /></label>
+              <label class="theme-color-control" for="theme-color-text"><span>Texto</span><input id="theme-color-text" data-theme-color="text" type="color" value="#eef0f3" /></label>
+              <label class="theme-color-control" for="theme-color-muted"><span>Texto secundário</span><input id="theme-color-muted" data-theme-color="muted" type="color" value="#929ba8" /></label>
+              <label class="theme-color-control" for="theme-color-accent"><span>Destaque</span><input id="theme-color-accent" data-theme-color="accent" type="color" value="#e34340" /></label>
               <label class="theme-color-control" for="theme-color-accent-text"><span>Texto do destaque</span><input id="theme-color-accent-text" data-theme-color="accentText" type="color" value="#ffffff" /></label>
-              <label class="theme-color-control" for="theme-color-heading"><span>Títulos e links</span><input id="theme-color-heading" data-theme-color="heading" type="color" value="#df6c70" /></label>
-              <label class="theme-color-control" for="theme-color-border"><span>Bordas</span><input id="theme-color-border" data-theme-color="border" type="color" value="#333333" /></label>
+              <label class="theme-color-control" for="theme-color-heading"><span>Títulos e links</span><input id="theme-color-heading" data-theme-color="heading" type="color" value="#e34340" /></label>
+              <label class="theme-color-control" for="theme-color-border"><span>Bordas</span><input id="theme-color-border" data-theme-color="border" type="color" value="#383838" /></label>
               <label class="theme-color-control" for="theme-color-traits"><span>Fundo dos traços</span><input id="theme-color-traits" data-theme-color="traitBackground" type="color" value="#f08e8b" /></label>
               <label class="theme-color-control" for="theme-color-trait-text"><span>Texto dos traços</span><input id="theme-color-trait-text" data-theme-color="traitText" type="color" value="#64181d" /></label>
               <label class="theme-color-control" for="theme-color-interface-highlight"><span>Destaques da interface</span><input id="theme-color-interface-highlight" data-theme-color="interfaceHighlight" type="color" value="#579866" /></label>
@@ -334,11 +338,11 @@ A equipe avança em silêncio. *Algo se move* no corredor.
             </div>
           </section>
           <section class="panel tutorial-panel">
-            <div class="panel-heading"><h2>Exportar e importar fichas</h2><button class="collapse-toggle" type="button" data-collapse-target="tutorial-export-content" aria-expanded="true" aria-label="Esconder Exportar e importar fichas">−</button></div>
-            <div id="tutorial-export-content" class="collapsible-content">
-              <p class="tutorial-intro">Em <strong>Opções da ficha</strong>, escolha <strong>Exportar</strong> para baixar um arquivo HTML independente. Abra esse arquivo no navegador para consultar e editar a ficha.</p>
-              <p class="tutorial-intro">Depois de editar, clique em <strong>Salvar</strong> no próprio navegador. Isso cria um <strong>novo arquivo HTML</strong>, sem substituir o original. Para atualizar o personagem no Owlbear, selecione o token, abra <strong>Opções da ficha → Importar</strong> e escolha o arquivo recém-salvo.</p>
-              <p class="tutorial-note">A importação aplica os dados ao token selecionado. Guarde o arquivo exportado original como cópia de segurança.</p>
+            <div class="panel-heading"><h2>Importar fichas</h2><button class="collapse-toggle" type="button" data-collapse-target="tutorial-import-content" aria-expanded="true" aria-label="Esconder Importar fichas">−</button></div>
+            <div id="tutorial-import-content" class="collapsible-content">
+              <p class="tutorial-intro">Para trazer um personagem para o token selecionado, abra <strong>Opções da ficha → Importar ficha</strong> e escolha um arquivo JSON exportado pela biblioteca A&A Fichas ou um backup JSON que contenha apenas um personagem.</p>
+              <p class="tutorial-intro">Também é possível importar arquivos HTML independentes exportados por versões anteriores da extensão. Eles continuam aceitos para recuperar fichas antigas; a extensão atual não cria novos arquivos HTML.</p>
+              <p class="tutorial-note">A importação aplica os dados ao token atualmente selecionado. A ficha e a imagem do token continuam sendo armazenadas separadamente.</p>
             </div>
           </section>
         </div>

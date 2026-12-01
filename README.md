@@ -1,6 +1,6 @@
 # Agentes & Aparições | Ficha para Owlbear Rodeo
 
-**Versão da extensão:** 1.0.3
+**Versão da extensão:** 1.0.5
 
 ## Instalar no Owlbear Rodeo
 
@@ -30,16 +30,11 @@ Os dados da ficha são salvos nos metadados do token e permanecem associados a e
 
 ## Exportar e importar fichas
 
-Em **Opções da ficha**, há duas formas de exportação:
+Em **Opções da ficha**, use **Exportar para A&A Fichas** para gerar um arquivo JSON individual `.aaficha.json`, próprio para transferir o personagem para a biblioteca do site.
 
-- **Exportar HTML:** gera um arquivo HTML independente. Abra-o em um navegador moderno para consultar e editar os dados. Na ficha aberta, clique em **Salvar** para baixar o HTML atualizado. Esse HTML pode ser importado novamente no Owlbear e também na biblioteca A&A Fichas.
-- **Exportar para A&A Fichas:** gera um arquivo JSON individual `.aaficha.json`, próprio para transferência entre a extensão e a biblioteca do site.
-
-Para importar, use **Opções da ficha → Importar ficha**. A extensão aceita HTML independente do Owlbear, JSON individual `.aaficha.json` exportado pelo site e backup JSON do site contendo exatamente um personagem.
+Para importar, use **Opções da ficha → Importar ficha**. A extensão aceita JSON individual `.aaficha.json` exportado pelo site, backup JSON do site contendo exatamente um personagem e arquivos HTML independentes gerados por versões anteriores da extensão. A importação de HTML foi mantida para recuperar arquivos antigos; a extensão 1.0.4 não oferece mais exportação nem edição offline em HTML.
 
 A transferência mantém Nome completo, Identificação, Categoria, Etiquetas (editáveis e separadas por vírgulas), classe, organização, ocupação, evolução, recursos, defesas, perícias, inventário, poderes, rituais, parâmetros, traumas e história. Pastas, arquivamento e imagem de capa da biblioteca são específicos do site; a imagem do token é administrada separadamente pelo Owlbear. Um backup completo do site com vários personagens deve ser dividido em exportações individuais antes de ser importado, pois cada ficha importada é associada ao token atualmente selecionado.
-
-A ficha HTML independente permite editar os dados do personagem, mas não executa ações que dependem da sala do Owlbear, como rolagens compartilhadas, uso de poderes e rituais no CHAT ou participação na iniciativa.
 
 ## Referência e licença
 

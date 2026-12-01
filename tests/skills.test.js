@@ -13,10 +13,3 @@ test("the ficha and initiative share the same 22 skills", () => {
   assert.equal(SKILL_GROUPS.flatMap((group) => group.skills).length, 22);
 });
 
-test("offline standalone sheet keeps the same skill identifiers and labels", async () => {
-  const { readFile } = await import("node:fs/promises");
-  const runtime = await readFile(new URL("../src/standalone-runtime.js", import.meta.url), "utf8");
-  for (const skill of ALL_SKILLS) {
-    assert.ok(runtime.includes(`{ id: "${skill.id}", name: "${skill.name}" }`), `${skill.id} should stay synchronized with the offline sheet`);
-  }
-});

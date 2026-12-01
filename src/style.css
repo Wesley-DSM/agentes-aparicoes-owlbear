@@ -257,7 +257,6 @@ textarea:disabled { opacity: .55; }
 .main-tab-panel[hidden] { display: none !important; }
 .main-tab-panel .notice p { margin: 5px 0 0; }
 .main-tab-panel .help { margin: 8px 0; color: #aaa; font-size: 11px; line-height: 1.5; }
-.main-tab-panel .footnote { margin: 12px 0 0; color: #777; font-size: 9px; }
 .initiative-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 1px 2px 8px; }
  .initiative-heading h2 { font-size: 14px; }
 .log-heading-actions { display: flex; align-items: center; gap: 7px; }
@@ -2408,3 +2407,140 @@ button.initiative-detail-defense, button.initiative-detail-passive-skill { font-
 .theme-preset-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 5px; }
 .theme-preset-actions select { min-width: 0; max-width: 116px; height: 29px; padding: 3px 5px; border: 1px solid var(--aa-custom-border, #444); border-radius: 6px; color: var(--aa-custom-text, #eee); background: var(--aa-custom-field, #111); font-size: 9px; }
 .theme-preset-actions .theme-reset-button { margin: 0; }
+
+
+/* v1.0.5: interface sem molduras e iniciativa com controles fixos. */
+button {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+button:focus-visible {
+  outline: 2px solid #e34340;
+  outline-offset: 2px;
+}
+
+.panel,
+.resource-column,
+.initiative-entry,
+.initiative-empty,
+.roll-history-entry,
+.inventory-entry,
+.ability-entry,
+.profile-entry,
+.settings-color-control,
+.main-tabs,
+.sheet-tabs,
+.confirm-dialog,
+.roll-popup,
+.ability-popup,
+.equipment-dialog,
+.appearance-editor-dialog,
+.tutorial-example-block {
+  border: 0 !important;
+}
+
+.notice {
+  border: 0;
+  border-radius: 7px;
+}
+.notice[data-type="error"] { background: #a7212926; }
+.notice[data-type="warning"] { background: #886a3126; }
+
+/* Mensagens rotineiras continuam disponíveis para leitores de tela, sem ocupar o rodapé. */
+.notice[data-type="info"],
+.notice[data-type="success"],
+.notice:not([data-type]) {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+}
+#app .footnote { display: none !important; }
+
+/* Na iniciativa, somente a lista de personagens rola. */
+#initiative-view:not([hidden]) {
+  overflow: hidden;
+}
+.initiative-heading {
+  flex: 0 0 auto;
+}
+.initiative-scroll-area {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+.initiative-list {
+  flex: 0 0 auto;
+  overflow: visible;
+}
+.initiative-list:empty { display: none; }
+.initiative-empty {
+  display: grid;
+  flex: 1 0 auto;
+  min-height: 110px;
+  place-items: center;
+  margin: auto 0;
+  background: transparent;
+}
+.initiative-footer {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 0;
+  margin-top: auto;
+  padding-top: 8px;
+}
+#initiative-notice {
+  flex: 0 0 auto;
+  margin: 0 0 6px;
+}
+.round-controls {
+  flex: 0 0 auto;
+  margin-top: 0;
+  grid-template-columns: 38px minmax(0, 1fr) 38px;
+  gap: 5px;
+}
+.turn-arrow,
+.round-button {
+  border: 0 !important;
+  border-radius: 7px;
+}
+.turn-arrow { background: #242424; }
+.round-button { background: #242424; }
+.turn-arrow:hover:not(:disabled),
+.round-button:hover:not(:disabled) { background: #303030; }
+.round-actions { flex: 0 0 auto; }
+
+/* Separação por espaço, não por linhas e contornos. */
+.skill-row,
+.skill-group-heading,
+#chat-composer {
+  border-bottom: 0;
+  border-top: 0;
+}
+.roll-history-list { gap: 8px; }
+.roll-history-entry { border-bottom: 0 !important; }
+
+:root {
+  background: #090909;
+}
+body { background: #090909; }
+.panel,
+.resource-column,
+.initiative-entry,
+.roll-history-entry,
+.inventory-entry,
+.ability-entry,
+.profile-entry,
+.settings-color-control {
+  background-color: #171717;
+}
