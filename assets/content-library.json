@@ -1,0 +1,1762 @@
+{
+  "format": "aa-fichas-content",
+  "version": 1,
+  "mode": "replace",
+  "metadata": {
+    "game": "Agentes & Aparições",
+    "bookVersion": "Alpha 0.8",
+    "source": "Livro Agentes & Aparições Alpha 0.8, capítulos de Poderes, Equipamentos e Rituais.",
+    "createdAt": "2026-11-30",
+    "note": "Acessórios da Alpha 0.8 configurados com 1 Espaço cada; traços Aparar e Defletir revisados conforme as tabelas de armas, incluindo Defletir na Faca.",
+    "sourcePages": {
+      "powers": "24–36",
+      "equipment": "44–53",
+      "rituals": "58–63"
+    },
+    "migrations": {
+      "alpha08AccessorySpacesV1": true,
+      "alpha08WeaponDefenseTraitsV1": true
+    }
+  },
+  "powers": [
+    {
+      "id": "power-combatente-arsenal-modular",
+      "name": "Arsenal Modular",
+      "className": "Combatente",
+      "traits": "",
+      "description": "Você transforma qualquer arma ou proteção em uma plataforma adaptável de combate. Escolha entre Armas Simples, Armas de Fogo e Armaduras. Enquanto um acessório estiver equipado em um equipamento do tipo escolhido e estiver sendo carregado por você, ele não ocupa espaços. Além disso, você pode Equipar ou Desequipar um acessório de um equipamento que esteja empunhando como parte de uma ação de Mirar, Preparar ou de Atacar. Você ainda deve respeitar os limites de Engates por equipamento."
+    },
+    {
+      "id": "power-combatente-continuar-de-pe",
+      "name": "Continuar de Pé",
+      "className": "Combatente",
+      "traits": "",
+      "description": "Mesmo com ossos partidos e sangue escorrendo pela armadura, você se recusa a cair e continua lutando. Você recebe a seguinte reação:\n\n## Continuar de Pé\n\nAo receber um dano que se iguale ou ultrapasse seu limite de Ferimentos, você pode escolher não receber a condição Inconsciente. Ao fazer isso, todo Ferimento excedente torna-se Ferimento Crônico."
+    },
+    {
+      "id": "power-combatente-estado-adrenergico",
+      "name": "Estado Adrenérgico",
+      "className": "Combatente",
+      "traits": "",
+      "description": "Seu corpo responde à dor de forma diferente, transformando sofrimento em reflexos e determinação. Você ignora as penalidades em perícias por estar Machucado. Além disso, enquanto estiver Machucado, recebe os seguintes benefícios:\n\n- Enquanto estiver sob efeito do item Adrenalina, sua Evasão aumenta em +1.\n- A DT das ações Mover-se e Impulso Acrobático é reduzida em 2.\n- Você recebe 1 Reação adicional por rodada."
+    },
+    {
+      "id": "power-combatente-gunkata",
+      "name": "Gunkata",
+      "className": "Combatente",
+      "traits": "",
+      "description": "Você transforma armas de fogo em extensões do próprio corpo, alternando disparos e golpes com violência brutal. Enquanto usar Armas de Fogo, elas recebem o traço Queima-Roupa. Além disso, a Coronhada de suas Armas de Fogo recebe o traço Acuidade e possui Crítico 2."
+    },
+    {
+      "id": "power-combatente-interpor-se",
+      "name": "Interpor-se",
+      "className": "Combatente",
+      "traits": "",
+      "description": "Você se coloca entre seus aliados e o perigo antes que o golpe possa alcançá-los. Você recebe a seguinte reação:\n\n## Interpor-se\n\n**Requisitos:** Um aliado a até 5 metros de você é atingido por um ataque, ou a trajetória de um ataque à distância que acerta um aliado passa a até 5 metros de você.\n\nMova-se até 5 metros, sem provocar ataques de oportunidade, colocando-se entre o atacante e o aliado, empurrando seu aliado para trás se necessário. Você se torna o alvo do ataque."
+    },
+    {
+      "id": "power-combatente-jogo-de-cintura",
+      "name": "Jogo de Cintura",
+      "className": "Combatente",
+      "traits": "",
+      "description": "Você sabe aproveitar cada brecha para buscar um bom posicionamento entre seus inimigos. Você recebe as seguintes ações:\n\n## Esquivar\n\n[[Reflexo]]\n\n**Gatilho:** Você é alvo de um ataque e não é acertado ou reduz o dano do ataque por completo.\n\nPode usar uma Reflexo para mover-se 1 metro sem provocar ataques de oportunidade.\n\n## Reposicionar\n\n[[Ação]] [[Movimento]] [[Segura]]\n\nRealiza a ação Passo de Ajuste e faz um teste de Acrobacia (DT 5). Em caso de sucesso, aumenta a distância movida em 1 metro, +1 metro por crítico."
+    },
+    {
+      "id": "power-combatente-superioridade-de-combate",
+      "name": "Superioridade de Combate",
+      "className": "Combatente",
+      "traits": "",
+      "description": "A cada investida frustrada do inimigo, você lê seus padrões e acumula vantagem, aguardando o instante exato para converter defesa impecável em um golpe decisivo. Sempre que um inimigo errar um ataque contra você ou quando você reduzir completamente o dano de um ataque sofrido, você recebe 1 ponto de Superioridade, até um máximo igual à sua perícia escolhida entre Armas Simples ou Armas de Fogo. Ao acertar um ataque, você pode gastar qualquer quantidade de pontos acumulados para causar dano extra por ponto gasto e, após esse ataque, perde todos os pontos restantes."
+    },
+    {
+      "id": "power-combatente-vale-tudo",
+      "name": "Vale Tudo",
+      "className": "Combatente",
+      "traits": "",
+      "description": "Você pode utilizar objetos que normalmente não poderiam causar dano como armas improvisadas, até mesmo usando a fragilidade deles a seu favor. Você recebe as seguintes ações:\n\n## Pegar Item Improvisado\n\n[[Ação]] [[Movimento]] [[Manuseio]] [[Seguro]]\n\nVocê pode se mover uma quantidade de metros igual à sua perícia de Armas Simples. Você pega algum item seu ou do cenário, como uma garrafa de vidro, uma cadeira, um cinto ou uma caneta. Para você, esse item possui as características de uma Arma Simples Corpo a Corpo. O objeto escolhido deve ser semelhante a uma arma, mesmo que vagamente, como uma faca para uma garrafa quebrada, um bastão para uma cadeira ou um chicote para um cinto.\n\n## Quebrar Item\n\n[[Reflexo]]\n\n**Gatilho:** Você acerta um ataque com um Item Improvisado.\n\nVocê pode escolher entre aumentar o dano em +2 ou o Crítico em +1, até o máximo de 2. Ao fazer isso, o item é quebrado, tornando-se inutilizável."
+    },
+    {
+      "id": "power-especialista-atendimento-sob-fogo",
+      "name": "Atendimento Sob Fogo",
+      "className": "Especialista",
+      "traits": "",
+      "description": "Você atravessa o campo de batalha antes que o próximo disparo encontre seu paciente. Você recebe a seguinte ação:\n\n## Atendimento Sob Fogo\n\n[[Ação]] [[Movimento]]\n\nMova-se uma quantidade de metros igual à sua Ciências e então faça a ação Estancar Sangramento (com DT 5) ou a ação Primeiros Socorros (com DT igual à metade dos Ferimentos do alvo)."
+    },
+    {
+      "id": "power-especialista-especializacao",
+      "name": "Especialização",
+      "className": "Especialista",
+      "traits": "",
+      "description": "Você ajusta falhas em tempo real e aprende com elas imediatamente. Você recebe as seguintes ações:\n\n## Correções\n\n[[Reflexo]]\n\nAo realizar um teste de Especialidade, você pode rolar novamente um dos dados que não tenha atingido a dificuldade, ficando com a nova rolagem.\n\n## Aprender com as Falhas\n\n[[Reação]]\n\nAo usar Correções em uma perícia na qual você não é treinado, se o resultado final ainda for uma falha, você pode se tornar Treinado nessa perícia até o final da cena ou até usar essa reação novamente."
+    },
+    {
+      "id": "power-especialista-ferramentas",
+      "name": "Ferramentas",
+      "className": "Especialista",
+      "traits": "",
+      "description": "Você sabe organizar e adaptar seus equipamentos para carregar mais recursos sem comprometer sua mobilidade. Escolha uma perícia de Especialidade, exceto Força. Você soma o valor dessa perícia aos seus espaços de inventário. Além disso, acessórios de Equipamentos Gerais não ocupam espaço no inventário enquanto estiverem equipados."
+    },
+    {
+      "id": "power-especialista-identificar-padroes",
+      "name": "Identificar Padrões",
+      "className": "Especialista",
+      "traits": "",
+      "description": "Você analisa pessoas, criaturas e situações com precisão metódica, reconhecendo repetições, falhas e brechas exploráveis. Você recebe a seguinte ação:\n\n## Identificar Padrões\n\n[[Ação]] [[Visual]] [[Teste Mental]]\n\nFaça um teste apropriado ao contexto da análise (como Empatia, Tática ou Ocultismo) contra a Enganação Passiva do alvo. Quando não se tratar de um ser, a DT é igual à complexidade da cena ou definida pelo mestre.\n\nEm caso de sucesso, escolha uma característica mensurável do alvo entre: Proteção, Evasão ou a DT da cena. Essa característica é reduzida em 1, +1 por cada crítico obtido, até um limite total de redução igual à sua perícia em Tática. A redução permanece até o fim da cena ou até o alvo gastar uma ação e ser bem-sucedido em um teste de Enganação contra sua Tática Passiva, anulando a análise."
+    },
+    {
+      "id": "power-especialista-mira-segura",
+      "name": "Mira Segura",
+      "className": "Especialista",
+      "traits": "",
+      "description": "Você sabe se posicionar para manter seus alvos sempre na sua mira. Você recebe a seguinte ação:\n\n## Mira Segura\n\n[[Ação]] [[Movimento]] [[Seguro]]\n\nVocê pode se mover uma quantidade de metros igual à sua Tática e então realizar a ação Mirar com o traço Seguro e não ficando Vulnerável enquanto estiver mirando."
+    },
+    {
+      "id": "power-especialista-plano-de-acao",
+      "name": "Plano de Ação",
+      "className": "Especialista",
+      "traits": "",
+      "description": "Você organiza o caos com uma precisão que direciona todos ao foco certo. Você recebe a seguinte ação:\n\n## Plano de Ação\n\n[[Ação]] [[Vocal]]\n\nVocê escolhe uma ação de perícia; qualquer aliado que possa ver ou ouvir você recebe 1D de vantagem para realizar essa ação até o início do seu próximo turno. Você não pode escolher a mesma ação mais de uma vez na mesma cena."
+    },
+    {
+      "id": "power-especialista-queda-acrobatica",
+      "name": "Queda Acrobática",
+      "className": "Especialista",
+      "traits": "",
+      "description": "Você transforma quedas e movimentos evasivos em oportunidades para reposicionar-se e desequilibrar seus adversários. Enquanto estiver Caído e não estiver Inconsciente, você não sofre as penalidades de estar Caído. Você recebe as seguintes ações:\n\n## Jogar-se\n\n[[Reflexo]]\n\n**Gatilho:** Você é alvo de um ataque e não é acertado ou reduz o dano do ataque por completo.\n\nVocê fica Caído ao final da ação.\n\n## Impulso Acrobático\n\n[[Ação]] [[Movimento]] [[Seguro]]\n\nRealiza a ação Impulso Acrobático. Se obtiver sucesso, você pode escolher não transformar a ação em uma Ação Livre. Nesse caso, levante-se e escolha um dos benefícios abaixo:\n\n- **Passar.** Mova-se até um número de metros igual à sua Acrobacia. Durante esse movimento, você pode atravessar os espaços ocupados por criaturas, que não são considerados Terreno Difícil.\n- **Troca.** Escolha uma criatura adjacente. Se sua Acrobacia Passiva, +1 por Crítico, for igual ou maior que a Força Passiva do alvo, troque de espaço com o alvo e deixe-o Caído."
+    },
+    {
+      "id": "power-especialista-roubar-a-cena",
+      "name": "Roubar a Cena",
+      "className": "Especialista",
+      "traits": "",
+      "description": "Sua presença domina a situação, seja confundindo adversários ou entretendo aliados. Escolha uma perícia de Especialidade na qual você seja Treinado. Você pode usar essa perícia nos testes e parâmetros das ações Fintar e Acalmar. Além disso, escolha uma das seguintes melhorias:\n\n- A ação Acalmar passa a curar +1 Estresse para cada crítico obtido.\n- Cada crítico obtido na ação de Fintar reduz a Evasão do alvo em -1 como parte da condição."
+    },
+    {
+      "id": "power-exorcista-adivinhacao",
+      "name": "Adivinhação",
+      "className": "Exorcista",
+      "traits": "",
+      "description": "Ao concentrar sua mente, você vislumbra fragmentos de resultados que ainda não aconteceram. Você recebe as seguintes ações:\n\n## Prever o Futuro\n\n[[Ação]] [[Teste Mental]]\n\nVocê recebe 1 Estresse Crônico e realiza um teste de Diplomacia (DT 7), para cada crítico no teste inicial você pode rolar um dado a mais. Independentemente do resultado, anote os resultados dos dados rolados como seus Dados de Adivinhação. Todos os Dados de Adivinhação não utilizados são perdidos no final da cena ou quando você usar essa ação novamente.\n\n## Concretizar Previsão\n\n[[Reação]] [[Visual]]\n\nQuando um ser que você possa perceber realizar um teste, você pode gastar um ou mais Dados de Adivinhação, escolhendo dados da rolagem do alvo para substituir por seus dados, os perdendo após isso."
+    },
+    {
+      "id": "power-exorcista-bencao",
+      "name": "Benção",
+      "className": "Exorcista",
+      "traits": "",
+      "description": "Você beneficia seus aliados, os contagiando com sua determinação.\n\n## Abençoar\n\n[[Ação]] [[Floreio]] [[Vocal]]\n\nEscolha um ser em até 10 metros e realize a ação de Preparar Ritual. O ser escolhido cura Ferimentos igual a 1, +1 para cada crítico no teste."
+    },
+    {
+      "id": "power-exorcista-descompressao",
+      "name": "Descompressão",
+      "className": "Exorcista",
+      "traits": "",
+      "description": "Você sabe exatamente o que dizer para aliviar a tensão de seus aliados, mesmo nas situações mais desesperadoras. Ao realizar a ação Acalmar, a DT passa a ser igual à metade do Estresse do alvo. Você recebe as seguintes ações:\n\n## Foco\n\n[[Ação]]\n\nRealize a ação Acalmar com o alvo podendo estar em até 20 metros.\n\n## Discurso\n\n[[Ação]]\n\nRealize a ação Acalmar com um número de alvos até sua Diplomacia. Faça um único teste de Diplomacia e compare o resultado com a DT de cada alvo individualmente."
+    },
+    {
+      "id": "power-exorcista-oracoes",
+      "name": "Orações",
+      "className": "Exorcista",
+      "traits": "",
+      "description": "Você pode conjurar rituais comandando diretamente o Outro Lado, sem precisar de barganhas ou oferendas. Aprende Círculos Ritualísticos igual a Ocultismo + Diplomacia. Além disso, recebe a seguinte ação:\n\n## Preparação Vocal\n\n[[Ação]]\n\nRealiza a ação de Preparar Ritual com o traço Vocal em vez de Manuseio e Teste Mental em vez de Teste Físico. Além disso utiliza Diplomacia em vez de Artes para o teste."
+    },
+    {
+      "id": "power-exorcista-maldicao",
+      "name": "Maldição",
+      "className": "Exorcista",
+      "traits": "",
+      "description": "Suas declarações atravessam o Véu até Outro Lado como lâminas invisíveis. Sua determinação.\n\n## Amaldiçoar\n\n[[Ação]] [[Floreio]] [[Vocal]]\n\nEscolha um ser em até 10 metros e realize a ação Preparar Ritual. O ser deve ser bem sucedido em um teste de Vontade (DT igual ao resultado do teste de Preparar Ritual) ou receberá Ferimentos iguais à sua Diplomacia, sem redução."
+    },
+    {
+      "id": "power-exorcista-voz-cadenciada",
+      "name": "Voz Cadenciada",
+      "className": "Exorcista",
+      "traits": "",
+      "description": "Você pode impor o ritmo do combate através da sua voz. Ao rolar Iniciativa, escolha um aliado disposto. Você e o aliado utilizam o maior valor de Iniciativa entre os dois, com você agindo primeiro. Além disso, recebe a seguinte ação:\n\n## Ditar o Ritmo\n\n[[Ação]] [[Vocal]]\n\nReceba um Estresse Crônico e declare Lento ou Rápido. No início da próxima rodada, o efeito se aplica a todos os seres na cena.\n\n- **Rápido.** Cada ser recebe 1 ação adicional naquela rodada.\n- **Lento.** Cada ser perde 1 ação naquela rodada (mínimo de 1 ação)."
+    },
+    {
+      "id": "power-monstruoso-aparicao",
+      "name": "Aparição",
+      "className": "Monstruoso",
+      "traits": "",
+      "description": "Sua mente é mais resistente, mas seu corpo mais vulnerável. Você recebe as seguintes modificações nos limites para adquirir condições:\n\n- Machucado diminui em -1.\n- Morrendo diminui em -2.\n- Estressado aumenta em +5.\n- Enlouquecendo aumenta em +5.\n\nVocê ainda morre e enlouquece ao atingir 20 Ferimentos ou 20 Estresses."
+    },
+    {
+      "id": "power-monstruoso-criatura",
+      "name": "Criatura",
+      "className": "Monstruoso",
+      "traits": "",
+      "description": "Seu corpo é mais resistente, mas sua mente mais corruptível. Você recebe as seguintes modificações nos limites para adquirir condições:\n\n- Machucado aumenta em +5.\n- Morrendo aumenta em +5.\n- Estressado diminui em -1.\n- Enlouquecendo diminui em -2.\n\nVocê ainda morre e enlouquece ao atingir 20 Ferimentos ou 20 Estresses."
+    },
+    {
+      "id": "power-monstruoso-extensao-predatoria",
+      "name": "Extensão Predatória",
+      "className": "Monstruoso",
+      "traits": "",
+      "description": "Possui uma deformidade que se manifesta como garras alongadas, tentáculos, membros deformados ou mandíbulas que alcançam além do normal. Você recebe uma nova arma considerada uma Arma Simples.\n\n## Extensão Predatória\n\n- Dano: 3 + Força\n- Crítico: +1\n- Multiataque\n- Marcial\n- Empunhadura: 1\n- Espaços: 0\n- Engates: 1\n- Corporal: 2m\n- Aparar"
+    },
+    {
+      "id": "power-monstruoso-mutacoes",
+      "name": "Mutações",
+      "className": "Monstruoso",
+      "traits": "",
+      "description": "Seu corpo se reorganiza de forma antinatural e grotesca para atender suas necessidades. Você recebe a seguinte ação:\n\n## Mutar-se\n\n[[Ação]] [[Teste Físico]]\n\nReceba 1 Ferimento Crônico e faça um teste de Fortitude (DT 5):\n\n- **Sucesso:** Escolha 1 perícia Física, +1 para cada crítico obtido, e aumente o treinamento dessas perícias em +1. Você pode aumentar suas perícias além do seu limite, mas não uma mesma perícia duas vezes.\n- **Falha:** Você pode escolher entre não receber nenhum efeito ou receber +1 Ferimento Crônico além do normal para aumentar 1 perícia em +1.\n\nOs aumentos permanecem até o final da cena ou até você usar essa ação novamente, encerrando imediatamente todos os aumentos anteriores."
+    },
+    {
+      "id": "power-monstruoso-projetil-organico",
+      "name": "Projétil Orgânico",
+      "className": "Monstruoso",
+      "traits": "",
+      "description": "Seu corpo produz projéteis orgânicos que podem ser lançados contra seus inimigos, como espinhos, ossos, secreções corrosivas ou outras estruturas grotescas. Você recebe um novo ataque considerado uma Arma Simples.\n\n## Projétil Orgânico\n\n- Dano: 2 + Força\n- Crítico: +2\n- Multiataque\n- Marcial\n- Empunhadura: 1\n- Espaços: 0\n- Engates: 1\n- Arremesso: 20m\n- Distal: 0m\n- Silenciosa\n\nApós realizar um ataque com o Projétil Orgânico, ele apodrece ou se desfaz imediatamente, sendo substituído por um novo projétil produzido pelo seu corpo.\n\n## Defletir"
+    },
+    {
+      "id": "power-monstruoso-uniao-profana",
+      "name": "União Profana",
+      "className": "Monstruoso",
+      "traits": "",
+      "description": "Você se funde a outro corpo, compartilhando seus movimentos e suportando seus ferimentos como se fossem seus. Você recebe as seguintes ações:\n\n## Unir-se\n\n[[Ação]]\n\nVocê se liga a um aliado voluntário a até 5 metros, encerrando qualquer ligação anterior. Enquanto estiver ligado, você ocupa o mesmo espaço que o portador, não pode se mover por conta própria e se desloca junto com ele. Sua Exposição se torna 1. Enquanto a ligação durar, ao usar a ação Mover-se o portador se move metros extras igual à sua Exposição.\n\n## Proteger Portador\n\n[[Reação]]\n\n**Requisitos:** Seu portador sofre Ferimentos ou Estresses.\n\nVocê recebe uma quantidade de Ferimentos Crônicos (para Ferimentos) ou de Estresses Crônicos (para Estresses) igual à sua Exposição. Em seguida, faça um Teste Físico de Fortitude (para Ferimentos) ou um Teste Mental de Vontade (para Estresses) com DT igual ao dano sofrido antes de quaisquer reduções.\n\n**Sucesso:** O portador não sofre o dano. Então, escolha um dos efeitos:\n- **Ser Expulso.** Encerre a ligação. Você surge em um espaço livre a até 1 metro do portador.\n- **Manter a Ligação.** Você recebe +1 Ferimento ou Estresse adicional, conforme o tipo de dano, e sua Exposição aumenta em 1.\n\n**Falha:** O portador sofre o dano normalmente."
+    },
+    {
+      "id": "power-monstruoso-metamorfo",
+      "name": "Metamorfo",
+      "className": "Monstruoso",
+      "traits": "",
+      "description": "Seu corpo se reorganiza para assumir outras formas, permitindo que até mesmo sua natureza monstruosa se esconda sob uma aparência humana. Você recebe a seguinte ação:\n\n## Roubar Forma\n\n[[Ação]]\n\nVocê copia a voz, aparência, corpo e roupas de qualquer humano que já tenha visto e ouvido, recebendo 1D de vantagem em testes de Enganação.\n\nComo parte dessa ação, você também pode transformar qualquer arma ou escudo que esteja carregando em outro, desde que ambos compartilhem:\n- **Empunhadura.** Podem ser transformados entre si, sendo permitido transformar qualquer arma em uma arma versátil e uma arma versátil em qualquer outra arma.\n- **Tipo de Alcance.** Corpo a corpo, à distância ou arremesso.\n\nO equipamento transformado utiliza todas as estatísticas do novo equipamento. Qualquer acessório equipado no equipamento original é automaticamente desequipado."
+    },
+    {
+      "id": "power-monstruoso-membros-extras",
+      "name": "Membros Extras",
+      "className": "Monstruoso",
+      "traits": "",
+      "description": "Seu corpo desenvolveu apêndices adicionais, como braços aracnídeos, tentáculos, caudas preênseis, membros espectrais ou qualquer outra deformidade semelhante. Você possui duas mãos secundárias, que podem apenas segurar itens. Elas não podem equipar nem usar equipamentos efetivamente, como realizar ataques, usar escudos, ministrar curativos, preparar rituais ou executar ações que exijam uma mão principal, nem concedem o traço Aparar.\n\nEnquanto possuir pelo menos uma mão secundária livre ou segurando uma arma, você ignora as penalidades por ataques múltiplos.\n\nCada mão secundária possui uma ação livre por turno, que pode ser usada para receber um item de uma mão principal ou transferir um item que esteja segurando para uma mão principal.\n\nCada mão secundária livre aumenta em +1 sua Força Passiva para realizar e resistir a manobras."
+    },
+    {
+      "id": "power-ocultista-emprestimo",
+      "name": "Empréstimo",
+      "className": "Ocultista",
+      "traits": "",
+      "description": "Seja pelo desgaste ou por concessão voluntária, a entidade domina sua mente e fortalece o poder que canaliza através de você. Quando conjurar um ritual que cause dano, você causa dano extra igual à metade do seu Estresse atual. Além disso, ao conjurar o ritual, você pode receber uma quantidade de Estresses Crônicos até o seu valor de Vontade. Para cada Estresse Crônico recebido dessa forma, o ritual causa +1 dano adicional."
+    },
+    {
+      "id": "power-ocultista-experiencia-ritualistica",
+      "name": "Experiência Ritualística",
+      "className": "Ocultista",
+      "traits": "",
+      "description": "Você possui domínio avançado da teoria e prática ritualística. Você soma sua perícia de Artes no total de círculos que você aprende, tanto na criação de personagem quanto em estudo. Além disso, quando falhar em um teste de Preparar Ritual, pode optar por concluir o desenho de 1 Círculo mesmo assim. Para isso, deve gastar 2 usos de Componentes Ritualísticos, em vez de 1."
+    },
+    {
+      "id": "power-ocultista-fluxo-sobrenatural",
+      "name": "Fluxo Sobrenatural",
+      "className": "Ocultista",
+      "traits": "",
+      "description": "Você não precisa Preparar Rituais antes de conjurá-los. Ao usar a ação Conjurar Ritual, pode conjurar qualquer ritual que conheça com uma quantidade de Círculos igual ou inferior ao seu valor de Ocultismo, sem desenhar Círculos previamente ou gastar Componentes Ritualísticos. Ao fazê-lo, todo Estresse que você receberia pela conjuração torna-se Estresse Crônico e não pode ser reduzido por qualquer efeito."
+    },
+    {
+      "id": "power-ocultista-manuscrito-corporal",
+      "name": "Manuscrito Corporal",
+      "className": "Ocultista",
+      "traits": "",
+      "description": "Você transforma o próprio corpo em círculo ritualístico, suportando a dor de cada selo. Ao conjurar um ritual que esteja preparado em seu próprio corpo, escolha entre sofrer apenas Estresses ou apenas Ferimentos, em vez de ambos."
+    },
+    {
+      "id": "power-ocultista-teoria-aplicada",
+      "name": "Teoria Aplicada",
+      "className": "Ocultista",
+      "traits": "",
+      "description": "Seu domínio técnico do Outro Lado permite otimizar estudo e preparação de rituais. Você soma sua perícia de Cultura no total de círculos que você aprende, tanto na criação de personagem quanto em estudo. Além disso, ao Preparar Rituais, gasta metade dos Componentes Ritualísticos e, para você, Pergaminhos Ritualísticos ocupam metade do espaço normal."
+    },
+    {
+      "id": "power-ocultista-preco-negociavel",
+      "name": "Preço Negociável",
+      "className": "Ocultista",
+      "traits": "",
+      "description": "Você aprendeu como sempre conseguir o que deseja do Outro Lado, mesmo que o preço continue alto. Você recebe o seguinte reflexo:\n\n## Barganhar\n\n[[Reflexo]]\n\nAo falhar em conjurar um ritual, pode escolher reduzir a quantidade de dados rolados no Acidente Paranormal em um valor de até seu Ocultismo, recebendo 1 Ferimento Crônico para cada dado reduzido dessa forma. Você não pode reduzir a rolagem para menos de 1 dado. Além disso, se o resultado final do Acidente Paranormal for 12 ou menos, o ritual funciona normalmente, mas ainda recebendo todos os Estresses determinados pelo resultado obtido."
+    }
+  ],
+  "rituals": [
+    {
+      "id": "ritual-cura",
+      "name": "Cura",
+      "circles": 1,
+      "duration": "Instantâneo",
+      "range": "Toque",
+      "target": "Um ser",
+      "description": "Ao conjurar o ritual, escolha um dos efeitos:\n\n**Ferimentos.** O alvo cura uma quantidade de Ferimentos igual ao seu Ocultismo, +1 por Crítico.\n\n**Estresses.** O alvo cura uma quantidade de Estresses igual ao seu Ocultismo, +1 por Crítico.",
+      "modifications": [
+        {
+          "name": "Efeito Aumentado",
+          "circles": 1,
+          "description": "Aumenta em +1 o efeito causado pelo ritual."
+        },
+        {
+          "name": "Distante",
+          "circles": 1,
+          "description": "Altera o alcance do ritual de Toque para Distante. Cada aplicação adicional aumenta a distância em +10 metros."
+        },
+        {
+          "name": "Em Área",
+          "circles": 1,
+          "description": "O ritual passa a afetar todos os alvos dentro de uma área escolhida pelo conjurador: Explosão: raio de 2 metros; cada aplicação adicional aumenta o raio em +2 metros. Cone: comprimento de 4 metros; cada aplicação adicional aumenta o comprimento em +2 metros. Linha: comprimento de 10 metros e largura de 1 metro; cada aplicação adicional aumenta o comprimento em +10 metros ou a largura em +1 metro. O ponto de origem da área deve estar dentro do alcance do ritual. O conjurador pode escolher não ser afetado se estiver dentro do ponto de origem da área."
+        },
+        {
+          "name": "Queima-Roupa",
+          "circles": 1,
+          "requirements": "Em Área",
+          "description": "Se o alvo estiver a até 1 metro do ponto de origem do ritual, o efeito causado aumenta em +2."
+        },
+        {
+          "name": "Concentrado",
+          "circles": 2,
+          "description": "A duração do ritual passa a ser Concentração. Ao conjurá-lo, ele causa seu efeito normalmente. Você pode usar o teste de Concentração como um novo teste de conjuração e causar o efeito do ritual ao alvo novamente. Você usa o mesmo alvo ou ponto de origem."
+        }
+      ]
+    },
+    {
+      "id": "ritual-dor",
+      "name": "Dor",
+      "circles": 1,
+      "duration": "Instantâneo",
+      "range": "Toque",
+      "target": "Um ser",
+      "description": "Ao conjurar o ritual, escolha um dos efeitos:\n\n**Ferimentos.** O alvo sofre uma quantidade de Ferimentos igual ao seu Ocultismo Passivo, +1 por Crítico, Proteção reduz.\n\n**Estresses.** O alvo sofre uma quantidade de Estresses igual ao seu Ocultismo Passivo, +1 por Crítico, Convicção reduz.",
+      "modifications": [
+        {
+          "name": "Efeito Aumentado",
+          "circles": 1,
+          "description": "Aumenta em +1 o efeito causado pelo ritual. Cada aplicação adicional aumenta em +1."
+        },
+        {
+          "name": "Distante",
+          "circles": 1,
+          "description": "Altera o alcance do ritual de Toque para Distante. Cada aplicação adicional aumenta a distância em +10 metros."
+        },
+        {
+          "name": "Em Área",
+          "circles": 1,
+          "description": "O ritual passa a afetar todos os alvos dentro de uma área escolhida pelo conjurador: Explosão: raio de 2 metros; cada aplicação adicional aumenta o raio em +2 metros. Cone: comprimento de 4 metros; cada aplicação adicional aumenta o comprimento em +2 metros. Linha: comprimento de 10 metros e largura de 1 metro; cada aplicação adicional aumenta o comprimento em +10 metros ou a largura em +1 metro. O ponto de origem da área deve estar dentro do alcance do ritual. O conjurador pode escolher não ser afetado se estiver dentro do ponto de origem da área."
+        },
+        {
+          "name": "Queima-Roupa",
+          "circles": 1,
+          "requirements": "Em Área",
+          "description": "Se o alvo estiver a até 1 metro do ponto de origem do ritual, o efeito causado aumenta em +2."
+        },
+        {
+          "name": "Incendiária",
+          "circles": 1,
+          "description": "Um alvo que sofrer pelo menos 1 Ferimento causado pelo ritual recebe a condição Em Chamas."
+        },
+        {
+          "name": "Concentrado",
+          "circles": 2,
+          "description": "A duração do ritual passa a ser Concentração. Ao conjurá-lo, ele causa seu efeito normalmente. Você pode usar o teste de Concentração como um novo teste de conjuração e causar o efeito do ritual ao alvo novamente. Você usa o mesmo alvo ou ponto de origem."
+        },
+        {
+          "name": "Punição",
+          "circles": 2,
+          "description": "Você define uma ação. No turno seguinte do alvo, se ele realizar essa ação, o efeito é aplicado a ele novamente. Você pode escolher ocultar a ação escolhida. Ao fazer isso, o alvo deve fazer um teste de Empatia contra seu Ocultismo Passivo, +1 por crítico. Em um sucesso, ele descobre a ação escolhida."
+        }
+      ]
+    },
+    {
+      "id": "ritual-teleporte",
+      "name": "Teleporte",
+      "circles": 1,
+      "duration": "Instantâneo",
+      "range": "Pessoal",
+      "target": "Um ser",
+      "description": "O alvo desaparece e reaparece em um espaço desocupado em até Ocultismo Passivo metros, +1 por Crítico na conjuração.",
+      "modifications": [
+        {
+          "name": "Efeito Aumentado",
+          "circles": 1,
+          "description": "Aumenta a distância do teleporte em 5 metros. Cada aplicação adicional aumenta em +5 metros."
+        },
+        {
+          "name": "Hostil",
+          "circles": 1,
+          "description": "O alcance muda para Toque. Para alvos não voluntários, um teste de Vontade evita. Cada aplicação adicional permite escolher mais um alvo."
+        },
+        {
+          "name": "Distante",
+          "circles": 1,
+          "requirements": "Hostil",
+          "description": "Altera o alcance do ritual de Toque para Distante. Cada aplicação adicional aumenta a distância em +10 metros. Para alvos não voluntários, teste de Vontade evita."
+        },
+        {
+          "name": "Troca",
+          "circles": 1,
+          "description": "Você pode trocar de lugar com um ser dentro da distância do ritual. Para alvos não voluntários, um teste de Vontade evita."
+        }
+      ]
+    },
+    {
+      "id": "ritual-barreira",
+      "name": "Barreira",
+      "circles": 1,
+      "duration": "Concentração",
+      "range": "Distante",
+      "target": "",
+      "description": "Ao conjurar o ritual, você recebe uma quantidade de Espaços de Barreira igual ao seu Ocultismo Passivo, +1 por Crítico. Você pode distribuí-los em espaços desocupados dentro do alcance do ritual, desde que todos estejam conectados entre si.\n\nCada Espaço de Barreira possui Evasão 1, Proteção igual ao seu Ocultismo e suporta uma quantidade de Ferimentos igual ao seu Ocultismo Passivo. Após sofrer essa quantidade de Ferimentos, o Espaço de Barreira é destruído.",
+      "modifications": [
+        {
+          "name": "Efeito Aumentado",
+          "circles": 1,
+          "description": "Aumenta em 2 a quantidade de Espaços de Barreira criados pelo ritual."
+        },
+        {
+          "name": "Fragmentação",
+          "circles": 1,
+          "description": "Os Espaços de Barreira não precisam estar conectados entre si."
+        },
+        {
+          "name": "Compactação",
+          "circles": 1,
+          "description": "Você pode juntar múltiplos Espaços de Barreira no mesmo espaço. Para cada Espaço de Barreira adicional juntado, a Proteção da barreira aumenta em 1."
+        },
+        {
+          "name": "Móvel",
+          "circles": 1,
+          "description": "Ao usar a ação de Concentração, você pode mover cada Espaço de Barreira em até 2 metros. Os Espaços ainda devem permanecer conectados entre si, caso não possua a modificação Fragmentação."
+        },
+        {
+          "name": "Seletiva",
+          "circles": 1,
+          "description": "Ao conjurar o ritual, escolha quais seres podem atravessar os Espaços de Barreira livremente."
+        },
+        {
+          "name": "Distante",
+          "circles": 1,
+          "description": "Altera o alcance do ritual para Distância (10 metros), aumentando em 10 metros para cada nova aplicação desta modificação."
+        }
+      ]
+    },
+    {
+      "id": "ritual-defesa-fisica",
+      "name": "Defesa Física",
+      "circles": 1,
+      "duration": "Concentração",
+      "range": "Toque",
+      "target": "Um ser",
+      "description": "Ao conjurar o ritual, escolha Evasão ou Proteção. O alvo recebe +1 na Defesa escolhida, +1 por Crítico na conjuração. Quando o alvo for acertado por um ataque ou sofrer dano você pode aumentar o bônus em um valor igual ao seu Ocultismo.",
+      "modifications": [
+        {
+          "name": "Efeito Aumentado",
+          "circles": 1,
+          "description": "Aumenta em +1 o bônus concedido pelo ritual."
+        },
+        {
+          "name": "Dupla Defesa",
+          "circles": 2,
+          "description": "O ritual concede os bônus em Evasão e em Proteção simultaneamente."
+        },
+        {
+          "name": "Compartilhado",
+          "circles": 1,
+          "description": "Aliados do alvo que estiverem a até 1 metro dele também recebem o bônus concedido pelo ritual."
+        },
+        {
+          "name": "Distante",
+          "circles": 1,
+          "description": "Altera o alcance do ritual de Toque para Distante. Cada aplicação adicional aumenta a distância em +10 metros."
+        },
+        {
+          "name": "Em Área",
+          "circles": 1,
+          "description": "O ritual passa a afetar todos os alvos dentro de uma área escolhida pelo conjurador: Explosão: raio de 2 metros; cada aplicação adicional aumenta o raio em +2 metros. Cone: comprimento de 4 metros; cada aplicação adicional aumenta o comprimento em +2 metros. Linha: comprimento de 10 metros e largura de 1 metro; cada aplicação adicional aumenta o comprimento em +10 metros ou a largura em +1 metro. O ponto de origem da área deve estar dentro do alcance do ritual. O conjurador pode escolher não ser afetado se estiver dentro do ponto de origem da área."
+        }
+      ]
+    },
+    {
+      "id": "ritual-replicas",
+      "name": "Réplicas",
+      "circles": 1,
+      "duration": "Concentração",
+      "range": "Pessoal",
+      "target": "Um ser",
+      "description": "Você cria uma duplicata ilusória do alvo no espaço que você ocupa, a duplicata te segue, ocupando o mesmo espaço que você. A duplicata reproduz a aparência, voz e roupas do alvo, possui as mesmas Defesas que ele e desaparece ao sofrer qualquer Ferimento. Além disso, você recebe a seguinte reação:\n\n**Troca**\n\n*Reação*\n\nQuando você for alvo de um ataque, pode escolher uma réplica e tentar trocar de lugar com ela antes da resolução do ataque. Faça um teste de Ocultismo (DT igual à Agilidade Passiva do atacante).\n\n**Sucesso:** Você troca de lugar com a duplicata, e o ataque passa a ter a duplicata como alvo, sendo resolvido normalmente contra suas Defesas.\n\n**Falha:** Você troca de lugar com a duplicata, mas continua sendo o alvo do ataque, que é resolvido normalmente contra suas Defesas.",
+      "modifications": [
+        {
+          "name": "Efeito Aumentado",
+          "circles": 1,
+          "description": "Você cria uma duplicata ilusória adicional."
+        },
+        {
+          "name": "Movimento Independente",
+          "circles": 1,
+          "description": "Sempre que utilizar uma ação com o traço Movimento, você pode mover cada uma de suas duplicatas até a mesma distância disponível, escolhendo trajetórias diferentes para cada uma. Ao final do seu turno, qualquer duplicata que esteja a mais de Ocultismo Passivo metros de você desaparece."
+        },
+        {
+          "name": "Ataque Espelhado",
+          "circles": 1,
+          "description": "Ao realizar um ataque ou conjurar um ritual, você pode utilizar o espaço ocupado por uma de suas duplicatas como ponto de origem do efeito. Determine o alcance e a linha de visão a partir desse espaço, utilizando suas próprias características e respeitando os demais requisitos do efeito. Após a resolução, a duplicata utilizada desaparece, independentemente do resultado."
+        },
+        {
+          "name": "Toque",
+          "circles": 1,
+          "description": "Altera o alcance do ritual de Pessoal para Toque. Ao conjurar o ritual, escolha um ser que esteja ao seu alcance de toque. As duplicatas passam a reproduzir a aparência, a voz, as roupas e as Defesas desse ser, em vez das suas."
+        }
+      ]
+    }
+  ],
+  "equipment": [
+    {
+      "id": "equip-punho",
+      "name": "Punho",
+      "type": "weapon",
+      "group": "Armas Simples",
+      "data": {
+        "skill": "armas-simples",
+        "damage": "0 + Força",
+        "critical": 1,
+        "hands": 1,
+        "spaces": 0,
+        "engates": 0,
+        "range": "Corporal: 1m",
+        "traits": [
+          "Multiataque",
+          "Marcial",
+          "Discreta",
+          "Aparar",
+          "Defletir"
+        ],
+        "other": []
+      },
+      "description": ""
+    },
+    {
+      "id": "equip-chute",
+      "name": "Chute",
+      "type": "weapon",
+      "group": "Armas Simples",
+      "data": {
+        "skill": "armas-simples",
+        "damage": "1 + Força",
+        "critical": 1,
+        "hands": 0,
+        "spaces": 0,
+        "engates": 1,
+        "range": "Corporal: 2m",
+        "traits": [
+          "Derrubar",
+          "Empurrar",
+          "Discreta",
+          "Especial"
+        ],
+        "other": [
+          "Distal: 0m"
+        ]
+      },
+      "description": ""
+    },
+    {
+      "id": "equip-coronhada",
+      "name": "Coronhada",
+      "type": "weapon",
+      "group": "Armas Simples",
+      "data": {
+        "skill": "armas-simples",
+        "damage": "1 + Força",
+        "critical": 1,
+        "hands": 0,
+        "spaces": 0,
+        "engates": 0,
+        "range": "Corporal: 1m",
+        "traits": [],
+        "other": []
+      },
+      "description": ""
+    },
+    {
+      "id": "equip-faca",
+      "name": "Faca",
+      "type": "weapon",
+      "group": "Armas Simples",
+      "data": {
+        "skill": "armas-simples",
+        "damage": "2 + Força",
+        "critical": 2,
+        "hands": 1,
+        "spaces": 1,
+        "engates": 1,
+        "range": "Corporal: 1m",
+        "traits": [
+          "Multiataque",
+          "Silenciosa",
+          "Saque Rápido",
+          "Discreta",
+          "Defletir"
+        ],
+        "other": [
+          "Arremesso: 5m"
+        ]
+      },
+      "description": ""
+    },
+    {
+      "id": "equip-bastao",
+      "name": "Bastão",
+      "type": "weapon",
+      "group": "Armas Simples",
+      "data": {
+        "skill": "armas-simples",
+        "damage": "2 + Força",
+        "critical": 1,
+        "hands": 1,
+        "spaces": 1,
+        "engates": 1,
+        "range": "Corporal: 2m",
+        "traits": [
+          "Aparar",
+          "Defletir"
+        ],
+        "other": [
+          "Distal: 0m"
+        ]
+      },
+      "description": ""
+    },
+    {
+      "id": "equip-cassetete",
+      "name": "Cassetete",
+      "type": "weapon",
+      "group": "Armas Simples",
+      "data": {
+        "skill": "armas-simples",
+        "damage": "2 + Força",
+        "critical": 1,
+        "hands": 1,
+        "spaces": 1,
+        "engates": 2,
+        "range": "Corporal: 1m",
+        "traits": [
+          "Derrubar",
+          "Aparar",
+          "Defletir"
+        ],
+        "other": []
+      },
+      "description": ""
+    },
+    {
+      "id": "equip-ariete",
+      "name": "Aríete",
+      "type": "weapon",
+      "group": "Armas Simples",
+      "data": {
+        "skill": "armas-simples",
+        "damage": "3 + Força",
+        "critical": 2,
+        "hands": 2,
+        "spaces": 3,
+        "engates": 2,
+        "range": "Corporal: 1m",
+        "traits": [
+          "Arma de Cerco",
+          "Mira Forçada",
+          "Empurrar"
+        ],
+        "other": [
+          "Distal: 1m"
+        ]
+      },
+      "description": ""
+    },
+    {
+      "id": "equip-chicote",
+      "name": "Chicote",
+      "type": "weapon",
+      "group": "Armas Simples",
+      "data": {
+        "skill": "armas-simples",
+        "damage": "1 + Força",
+        "critical": 1,
+        "hands": 1,
+        "spaces": 1,
+        "engates": 1,
+        "range": "Corporal: 3m",
+        "traits": [
+          "Desarmar",
+          "Manejo Limitado",
+          "Defletir"
+        ],
+        "other": [
+          "Distal: 1m"
+        ]
+      },
+      "description": ""
+    },
+    {
+      "id": "equip-machadinha",
+      "name": "Machadinha",
+      "type": "weapon",
+      "group": "Armas Simples",
+      "data": {
+        "skill": "armas-simples",
+        "damage": "2 + Força",
+        "critical": 1,
+        "hands": 1,
+        "spaces": 1,
+        "engates": 1,
+        "range": "Corporal: 1m",
+        "traits": [
+          "Desarmar",
+          "Aparar"
+        ],
+        "other": [
+          "Arremesso: 5m"
+        ]
+      },
+      "description": ""
+    },
+    {
+      "id": "equip-machado",
+      "name": "Machado",
+      "type": "weapon",
+      "group": "Armas Simples",
+      "data": {
+        "skill": "armas-simples",
+        "damage": "3 + Força",
+        "critical": 2,
+        "hands": 1,
+        "spaces": 2,
+        "engates": 2,
+        "range": "Corporal: 2m",
+        "traits": [
+          "Desarmar",
+          "Aparar"
+        ],
+        "other": [
+          "Distal: 0m"
+        ]
+      },
+      "description": ""
+    },
+    {
+      "id": "equip-marreta",
+      "name": "Marreta",
+      "type": "weapon",
+      "group": "Armas Simples",
+      "data": {
+        "skill": "armas-simples",
+        "damage": "2 + Força",
+        "critical": 1,
+        "hands": 1,
+        "spaces": 2,
+        "engates": 2,
+        "range": "Corporal: 2m",
+        "traits": [
+          "Coronhada",
+          "Arma de Cerco",
+          "Versátil",
+          "Aparar"
+        ],
+        "other": [
+          "Distal: 0m"
+        ]
+      },
+      "description": ""
+    },
+    {
+      "id": "equip-rapieira",
+      "name": "Rapieira",
+      "type": "weapon",
+      "group": "Armas Simples",
+      "data": {
+        "skill": "armas-simples",
+        "damage": "2 + Força",
+        "critical": 2,
+        "hands": 1,
+        "spaces": 1,
+        "engates": 1,
+        "range": "Corporal: 2m",
+        "traits": [
+          "Defletir"
+        ],
+        "other": [
+          "Distal: 0m"
+        ]
+      },
+      "description": ""
+    },
+    {
+      "id": "equip-sabre",
+      "name": "Sabre",
+      "type": "weapon",
+      "group": "Armas Simples",
+      "data": {
+        "skill": "armas-simples",
+        "damage": "3 + Força",
+        "critical": 1,
+        "hands": 1,
+        "spaces": 1,
+        "engates": 1,
+        "range": "Corporal: 1m",
+        "traits": [
+          "Aparar",
+          "Defletir"
+        ],
+        "other": [
+          "Distal: 0m"
+        ]
+      },
+      "description": ""
+    },
+    {
+      "id": "equip-espada-longa",
+      "name": "Espada Longa",
+      "type": "weapon",
+      "group": "Armas Simples",
+      "data": {
+        "skill": "armas-simples",
+        "damage": "3 + Força",
+        "critical": 1,
+        "hands": 1,
+        "spaces": 2,
+        "engates": 2,
+        "range": "Corporal: 2m",
+        "traits": [
+          "Coronhada",
+          "Versátil",
+          "Aparar",
+          "Defletir"
+        ],
+        "other": [
+          "Distal: 0m"
+        ]
+      },
+      "description": ""
+    },
+    {
+      "id": "equip-espada-grande",
+      "name": "Espada Grande",
+      "type": "weapon",
+      "group": "Armas Simples",
+      "data": {
+        "skill": "armas-simples",
+        "damage": "4 + Força",
+        "critical": 2,
+        "hands": 2,
+        "spaces": 2,
+        "engates": 2,
+        "range": "Corporal: 2m",
+        "traits": [
+          "Manejo Limitado",
+          "Aparar"
+        ],
+        "other": [
+          "Distal: 1m"
+        ]
+      },
+      "description": ""
+    },
+    {
+      "id": "equip-lanca-arremesso",
+      "name": "Lança de Arremesso",
+      "type": "weapon",
+      "group": "Armas Simples",
+      "data": {
+        "skill": "armas-simples",
+        "damage": "2 + Força",
+        "critical": 2,
+        "hands": 1,
+        "spaces": 1,
+        "engates": 1,
+        "range": "Corporal: 1m",
+        "traits": [
+          "Coronhada",
+          "Versátil",
+          "Defletir"
+        ],
+        "other": [
+          "Arremesso: 10m",
+          "Distal: 0m"
+        ]
+      },
+      "description": ""
+    },
+    {
+      "id": "equip-lanca-longa",
+      "name": "Lança Longa",
+      "type": "weapon",
+      "group": "Armas Simples",
+      "data": {
+        "skill": "armas-simples",
+        "damage": "3 + Força",
+        "critical": 2,
+        "hands": 1,
+        "spaces": 2,
+        "engates": 2,
+        "range": "Corporal: 3m",
+        "traits": [
+          "Coronhada",
+          "Versátil",
+          "Defletir"
+        ],
+        "other": [
+          "Arremesso: 5m",
+          "Distal: 1m"
+        ]
+      },
+      "description": ""
+    },
+    {
+      "id": "equip-lanca-formacao",
+      "name": "Lança de Formação",
+      "type": "weapon",
+      "group": "Armas Simples",
+      "data": {
+        "skill": "armas-simples",
+        "damage": "4 + Força",
+        "critical": 2,
+        "hands": 2,
+        "spaces": 3,
+        "engates": 2,
+        "range": "Corporal: 4m",
+        "traits": [
+          "Manejo Controlado",
+          "Defletir"
+        ],
+        "other": [
+          "Distal: 3m"
+        ]
+      },
+      "description": ""
+    },
+    {
+      "id": "equip-motosserra",
+      "name": "Motosserra",
+      "type": "weapon",
+      "group": "Armas Simples",
+      "data": {
+        "skill": "armas-simples",
+        "damage": "4 + Força",
+        "critical": 2,
+        "hands": 2,
+        "spaces": 3,
+        "engates": 2,
+        "range": "Corporal: 1m",
+        "traits": [
+          "Multiataque",
+          "Especial",
+          "Munição: Combustível"
+        ],
+        "other": [
+          "Distal: 0m"
+        ]
+      },
+      "description": ""
+    },
+    {
+      "id": "equip-arco",
+      "name": "Arco",
+      "type": "weapon",
+      "group": "Armas Simples",
+      "data": {
+        "skill": "armas-simples",
+        "damage": "3 + Força",
+        "critical": 2,
+        "hands": 2,
+        "spaces": 2,
+        "engates": 2,
+        "range": "À Distância: 50m",
+        "traits": [
+          "Munição: Flechas",
+          "Capacidade: 1",
+          "Carregamento Rápido"
+        ],
+        "other": [
+          "Distal: 2m"
+        ]
+      },
+      "description": ""
+    },
+    {
+      "id": "equip-besta",
+      "name": "Besta",
+      "type": "weapon",
+      "group": "Armas Simples",
+      "data": {
+        "skill": "armas-simples",
+        "damage": "3 + Força",
+        "critical": 2,
+        "hands": 2,
+        "spaces": 2,
+        "engates": 2,
+        "range": "À Distância: 20m",
+        "traits": [
+          "Multiataque",
+          "Munição: Flechas",
+          "Capacidade: 3",
+          "Carregamento Individual"
+        ],
+        "other": [
+          "Distal: 1m"
+        ]
+      },
+      "description": ""
+    },
+    {
+      "id": "equip-pistola-compacta",
+      "name": "Pistola Compacta",
+      "type": "weapon",
+      "group": "Armas de Fogo",
+      "data": {
+        "skill": "armas-de-fogo",
+        "damage": "2 + Destreza",
+        "critical": 2,
+        "hands": 1,
+        "spaces": 1,
+        "engates": 1,
+        "range": "À Distância: 10m",
+        "traits": [
+          "Saque Rápido",
+          "Munição: Balas Curtas",
+          "Capacidade: 5",
+          "Cartucho: 5"
+        ],
+        "other": []
+      },
+      "description": ""
+    },
+    {
+      "id": "equip-pistola",
+      "name": "Pistola",
+      "type": "weapon",
+      "group": "Armas de Fogo",
+      "data": {
+        "skill": "armas-de-fogo",
+        "damage": "3 + Destreza",
+        "critical": 2,
+        "hands": 1,
+        "spaces": 1,
+        "engates": 1,
+        "range": "À Distância: 20m",
+        "traits": [
+          "Coronhada",
+          "Munição: Balas Curtas",
+          "Capacidade: 10",
+          "Cartucho: 10"
+        ],
+        "other": []
+      },
+      "description": ""
+    },
+    {
+      "id": "equip-revolver",
+      "name": "Revólver",
+      "type": "weapon",
+      "group": "Armas de Fogo",
+      "data": {
+        "skill": "armas-de-fogo",
+        "damage": "3 + Destreza",
+        "critical": 2,
+        "hands": 1,
+        "spaces": 1,
+        "engates": 1,
+        "range": "À Distância: 20m",
+        "traits": [
+          "Coronhada",
+          "Queima-Roupa",
+          "Munição: Balas Curtas",
+          "Capacidade: 6",
+          "Carregamento Individual"
+        ],
+        "other": []
+      },
+      "description": ""
+    },
+    {
+      "id": "equip-submetralhadora",
+      "name": "Submetralhadora",
+      "type": "weapon",
+      "group": "Armas de Fogo",
+      "data": {
+        "skill": "armas-de-fogo",
+        "damage": "3 + Destreza",
+        "critical": 2,
+        "hands": 1,
+        "spaces": 1,
+        "engates": 1,
+        "range": "À Distância: 10m",
+        "traits": [
+          "Rajada",
+          "Munição: Balas Curtas",
+          "Capacidade: 10",
+          "Cartucho: 10"
+        ],
+        "other": [
+          "Distal: 0m"
+        ]
+      },
+      "description": ""
+    },
+    {
+      "id": "equip-fuzil-assalto",
+      "name": "Fuzil de Assalto",
+      "type": "weapon",
+      "group": "Armas de Fogo",
+      "data": {
+        "skill": "armas-de-fogo",
+        "damage": "4 + Destreza",
+        "critical": 2,
+        "hands": 2,
+        "spaces": 2,
+        "engates": 2,
+        "range": "À Distância: 20m",
+        "traits": [
+          "Rajada",
+          "Munição: Balas Longas",
+          "Capacidade: 10",
+          "Cartucho: 10"
+        ],
+        "other": [
+          "Distal: 1m"
+        ]
+      },
+      "description": ""
+    },
+    {
+      "id": "equip-fuzil-precisao",
+      "name": "Fuzil de Precisão",
+      "type": "weapon",
+      "group": "Armas de Fogo",
+      "data": {
+        "skill": "armas-de-fogo",
+        "damage": "5 + Destreza",
+        "critical": 2,
+        "hands": 2,
+        "spaces": 2,
+        "engates": 2,
+        "range": "À Distância: 50m",
+        "traits": [
+          "Mira Forçada",
+          "Munição: Balas Longas",
+          "Capacidade: 1",
+          "Carregamento Individual",
+          "Manejo Limitado"
+        ],
+        "other": [
+          "Distal: 5m"
+        ]
+      },
+      "description": ""
+    },
+    {
+      "id": "equip-espingarda",
+      "name": "Espingarda",
+      "type": "weapon",
+      "group": "Armas de Fogo",
+      "data": {
+        "skill": "armas-de-fogo",
+        "damage": "4 + Destreza",
+        "critical": 2,
+        "hands": 2,
+        "spaces": 2,
+        "engates": 2,
+        "range": "À Distância: 10m",
+        "traits": [
+          "Coronhada",
+          "Queima-Roupa",
+          "Munição: Balas Longas",
+          "Capacidade: 1",
+          "Carregamento Individual"
+        ],
+        "other": [
+          "Distal: 0m"
+        ]
+      },
+      "description": ""
+    },
+    {
+      "id": "equip-escopeta",
+      "name": "Escopeta",
+      "type": "weapon",
+      "group": "Armas de Fogo",
+      "data": {
+        "skill": "armas-de-fogo",
+        "damage": "4 + Destreza",
+        "critical": 2,
+        "hands": 2,
+        "spaces": 2,
+        "engates": 2,
+        "range": "À Distância: 1m, Cone de 5m",
+        "traits": [
+          "Coronhada",
+          "Queima-Roupa",
+          "Munição: Balas Longas",
+          "Capacidade: 1",
+          "Carregamento Individual"
+        ],
+        "other": [
+          "Distal: 0m"
+        ]
+      },
+      "description": ""
+    },
+    {
+      "id": "equip-granada-fragmentacao",
+      "name": "Granada de Fragmentação",
+      "type": "weapon",
+      "group": "Armas de Fogo",
+      "data": {
+        "skill": "armas-de-fogo",
+        "damage": "4 + Destreza",
+        "critical": 2,
+        "hands": 1,
+        "spaces": 1,
+        "engates": 1,
+        "range": "Arremesso: 10m, Explosão de 5m",
+        "traits": [
+          "Lenta",
+          "Queima-Roupa",
+          "Saque Rápido"
+        ],
+        "other": []
+      },
+      "description": ""
+    },
+    {
+      "id": "equip-molotov",
+      "name": "Molotov",
+      "type": "weapon",
+      "group": "Armas de Fogo",
+      "data": {
+        "skill": "armas-de-fogo",
+        "damage": "2 + Destreza",
+        "critical": 1,
+        "hands": 1,
+        "spaces": 1,
+        "engates": 1,
+        "range": "Arremesso: 10m, Explosão de 3m",
+        "traits": [
+          "Lenta",
+          "Incendiária"
+        ],
+        "other": []
+      },
+      "description": ""
+    },
+    {
+      "id": "equip-lanca-chamas",
+      "name": "Lança Chamas",
+      "type": "weapon",
+      "group": "Armas de Fogo",
+      "data": {
+        "skill": "armas-de-fogo",
+        "damage": "3 + Destreza",
+        "critical": 1,
+        "hands": 2,
+        "spaces": 2,
+        "engates": 2,
+        "range": "À Distância: 1m, Cone de 5m",
+        "traits": [
+          "Incendiária",
+          "Rajada",
+          "Munição: Combustível",
+          "Capacidade: 5",
+          "Carregamento Individual"
+        ],
+        "other": []
+      },
+      "description": ""
+    },
+    {
+      "id": "equip-bazuca",
+      "name": "Bazuca",
+      "type": "weapon",
+      "group": "Armas de Fogo",
+      "data": {
+        "skill": "armas-de-fogo",
+        "damage": "5 + Destreza",
+        "critical": 2,
+        "hands": 2,
+        "spaces": 3,
+        "engates": 2,
+        "range": "À Distância: 20m, Explosão de 5m",
+        "traits": [
+          "Queima-Roupa",
+          "Mira Forçada",
+          "Munição: Balas Pesadas",
+          "Capacidade: 1",
+          "Carregamento Individual",
+          "Manejo Limitado"
+        ],
+        "other": [
+          "Distal: 5m"
+        ]
+      },
+      "description": ""
+    },
+    {
+      "id": "equip-sem-armadura",
+      "name": "Sem Armadura",
+      "type": "armor",
+      "group": "Armaduras e Escudos",
+      "data": {
+        "armorKind": "armadura",
+        "evasionBase": "4 + Agilidade",
+        "protectionBase": "Fortitude",
+        "evasionBonus": 0,
+        "protectionBonus": 0,
+        "activeEvasion": 1,
+        "activeProtection": 0,
+        "spaces": 0,
+        "engates": 0,
+        "hands": 0,
+        "traits": []
+      },
+      "description": ""
+    },
+    {
+      "id": "equip-armadura-leve",
+      "name": "Armadura Leve",
+      "type": "armor",
+      "group": "Armaduras e Escudos",
+      "data": {
+        "armorKind": "armadura",
+        "evasionBase": "3 + Agilidade",
+        "protectionBase": "1 + Fortitude",
+        "evasionBonus": 0,
+        "protectionBonus": 0,
+        "activeEvasion": 1,
+        "activeProtection": 0,
+        "spaces": 1,
+        "engates": 1,
+        "hands": 0,
+        "traits": [
+          "Desconfortável"
+        ]
+      },
+      "description": ""
+    },
+    {
+      "id": "equip-armadura-media",
+      "name": "Armadura Média",
+      "type": "armor",
+      "group": "Armaduras e Escudos",
+      "data": {
+        "armorKind": "armadura",
+        "evasionBase": "2 + Agilidade",
+        "protectionBase": "2 + Fortitude",
+        "evasionBonus": 0,
+        "protectionBonus": 0,
+        "activeEvasion": 0,
+        "activeProtection": 1,
+        "spaces": 2,
+        "engates": 2,
+        "hands": 0,
+        "traits": [
+          "Barulhenta: 1",
+          "Rígida: 1",
+          "Desconfortável"
+        ]
+      },
+      "description": ""
+    },
+    {
+      "id": "equip-armadura-pesada",
+      "name": "Armadura Pesada",
+      "type": "armor",
+      "group": "Armaduras e Escudos",
+      "data": {
+        "armorKind": "armadura",
+        "evasionBase": "1 + Agilidade",
+        "protectionBase": "3 + Fortitude",
+        "evasionBonus": 0,
+        "protectionBonus": 0,
+        "activeEvasion": 0,
+        "activeProtection": 1,
+        "spaces": 3,
+        "engates": 2,
+        "hands": 0,
+        "traits": [
+          "Barulhenta: 2",
+          "Rígida: 2",
+          "Desconfortável"
+        ]
+      },
+      "description": ""
+    },
+    {
+      "id": "equip-escudo-pequeno",
+      "name": "Escudo Pequeno",
+      "type": "shield",
+      "group": "Armaduras e Escudos",
+      "data": {
+        "armorKind": "escudo",
+        "evasionBase": 0,
+        "protectionBase": 0,
+        "evasionBonus": 0,
+        "protectionBonus": 0,
+        "activeEvasion": 1,
+        "activeProtection": 0,
+        "spaces": 1,
+        "engates": 0,
+        "hands": 0,
+        "traits": [
+          "Coronhada"
+        ]
+      },
+      "description": ""
+    },
+    {
+      "id": "equip-escudo-medio",
+      "name": "Escudo Médio",
+      "type": "shield",
+      "group": "Armaduras e Escudos",
+      "data": {
+        "armorKind": "escudo",
+        "evasionBase": 0,
+        "protectionBase": 0,
+        "evasionBonus": 0,
+        "protectionBonus": 0,
+        "activeEvasion": 1,
+        "activeProtection": 1,
+        "spaces": 1,
+        "engates": 1,
+        "hands": 1,
+        "traits": [
+          "Coronhada",
+          "Rígido: 1",
+          "Desconfortável"
+        ]
+      },
+      "description": ""
+    },
+    {
+      "id": "equip-escudo-grande",
+      "name": "Escudo Grande",
+      "type": "shield",
+      "group": "Armaduras e Escudos",
+      "data": {
+        "armorKind": "escudo",
+        "evasionBase": 0,
+        "protectionBase": 0,
+        "evasionBonus": 0,
+        "protectionBonus": 0,
+        "activeEvasion": 1,
+        "activeProtection": 2,
+        "spaces": 2,
+        "engates": 2,
+        "hands": 1,
+        "traits": [
+          "Rígido: 2",
+          "Desconfortável"
+        ]
+      },
+      "description": ""
+    },
+    {
+      "id": "equip-adrenalina",
+      "name": "Adrenalina",
+      "type": "supply",
+      "group": "Suprimentos",
+      "data": {
+        "spaces": 1,
+        "uses": 1,
+        "usesEnabled": true,
+        "equipped": true
+      },
+      "description": "Faça um teste de Fortitude DT 5. Em caso de sucesso, você ignora a desvantagem em perícias físicas causada pela condição Machucado por um número de turnos igual à sua Fortitude, +1 turno para cada crítico obtido."
+    },
+    {
+      "id": "equip-bandagens",
+      "name": "Bandagens",
+      "type": "supply",
+      "group": "Suprimentos",
+      "data": {
+        "spaces": 1,
+        "uses": 1,
+        "usesEnabled": true,
+        "equipped": true
+      },
+      "description": "Cura 1 Ferimento de um alvo em até 1 metro."
+    },
+    {
+      "id": "equip-calmante",
+      "name": "Calmante",
+      "type": "supply",
+      "group": "Suprimentos",
+      "data": {
+        "spaces": 1,
+        "uses": 1,
+        "usesEnabled": true,
+        "equipped": true
+      },
+      "description": "Cura 1 Estresse de um alvo em até 1 metro."
+    },
+    {
+      "id": "equip-balas-curtas",
+      "name": "Balas Curtas",
+      "type": "supply",
+      "group": "Suprimentos",
+      "data": {
+        "spaces": 1,
+        "uses": 10,
+        "usesEnabled": true,
+        "equipped": true
+      },
+      "description": "Munição usada por armas que consomem Balas Curtas."
+    },
+    {
+      "id": "equip-balas-longas",
+      "name": "Balas Longas",
+      "type": "supply",
+      "group": "Suprimentos",
+      "data": {
+        "spaces": 1,
+        "uses": 5,
+        "usesEnabled": true,
+        "equipped": true
+      },
+      "description": "Munição usada por armas que consomem Balas Longas."
+    },
+    {
+      "id": "equip-bala-pesada",
+      "name": "Bala Pesada",
+      "type": "supply",
+      "group": "Suprimentos",
+      "data": {
+        "spaces": 1,
+        "uses": 2,
+        "usesEnabled": true,
+        "equipped": true
+      },
+      "description": "Munição usada por armas que consomem Balas Pesadas."
+    },
+    {
+      "id": "equip-flechas",
+      "name": "Flechas",
+      "type": "supply",
+      "group": "Suprimentos",
+      "data": {
+        "spaces": 1,
+        "uses": 20,
+        "usesEnabled": true,
+        "equipped": true
+      },
+      "description": "Munição usada por armas que consomem Flechas."
+    },
+    {
+      "id": "equip-combustivel",
+      "name": "Combustível",
+      "type": "supply",
+      "group": "Suprimentos",
+      "data": {
+        "spaces": 1,
+        "uses": 5,
+        "usesEnabled": true,
+        "equipped": true
+      },
+      "description": "Munição usada por equipamentos que consomem Combustível."
+    },
+    {
+      "id": "equip-kit-investigacao-forense",
+      "name": "Kit de Investigação Forense",
+      "type": "supply",
+      "group": "Suprimentos",
+      "data": {
+        "spaces": 1,
+        "uses": 10,
+        "usesEnabled": true,
+        "equipped": true
+      },
+      "description": "Ao realizar um teste de investigação, você pode gastar usos deste kit até o limite do seu treinamento na perícia utilizada. Para informações de origem mundana, reduza a DT do teste em valor igual aos usos gastos."
+    },
+    {
+      "id": "equip-kit-investigacao-paranormal",
+      "name": "Kit de Investigação Paranormal",
+      "type": "supply",
+      "group": "Suprimentos",
+      "data": {
+        "spaces": 1,
+        "uses": 10,
+        "usesEnabled": true,
+        "equipped": true
+      },
+      "description": "Ao realizar um teste de investigação, você pode gastar usos deste kit até o limite do seu treinamento na perícia utilizada. Para informações de origem paranormal, reduza a DT do teste em valor igual aos usos gastos."
+    },
+    {
+      "id": "equip-kit-primeiros-socorros",
+      "name": "Kit de Primeiros Socorros",
+      "type": "supply",
+      "group": "Suprimentos",
+      "data": {
+        "spaces": 1,
+        "uses": 10,
+        "usesEnabled": true,
+        "equipped": true
+      },
+      "description": "Ferramenta usada para realizar a ação de Primeiros Socorros."
+    },
+    {
+      "id": "equip-kit-circulos-ritualisticos",
+      "name": "Kit de Círculos Ritualísticos",
+      "type": "supply",
+      "group": "Suprimentos",
+      "data": {
+        "spaces": 1,
+        "uses": 10,
+        "usesEnabled": true,
+        "equipped": true
+      },
+      "description": "Ferramenta usada para a ação de Preparar Ritual."
+    },
+    {
+      "id": "equip-pergaminho-ritualistico",
+      "name": "Pergaminho Ritualístico",
+      "type": "supply",
+      "group": "Suprimentos",
+      "data": {
+        "spaces": 1,
+        "uses": 1,
+        "usesEnabled": true,
+        "equipped": true
+      },
+      "description": "Cada círculo ritualístico armazenado ocupa 1 Espaço. Enquanto estiver com um Pergaminho Ritualístico em mãos, você pode utilizá-lo para conjurar um ritual que use seus círculos, sem precisar realizar a ação de Preparar Ritual."
+    },
+    {
+      "id": "equip-sedativo",
+      "name": "Sedativo",
+      "type": "supply",
+      "group": "Suprimentos",
+      "data": {
+        "spaces": 1,
+        "uses": 1,
+        "usesEnabled": true,
+        "equipped": true
+      },
+      "description": "Faça um teste de Vontade DT 5. Em caso de sucesso, você ignora a desvantagem em perícias mentais causada pela condição Estressado por um número de turnos igual à sua Vontade, mais 1 turno para cada crítico obtido."
+    },
+    {
+      "id": "equip-acessorio-apoio-escudo",
+      "name": "Apoio de Escudo",
+      "type": "accessory",
+      "group": "Acessórios",
+      "data": {
+        "spaces": 1,
+        "compatibleWith": "Escudo Grande",
+        "equipped": false,
+        "usesEnabled": false
+      },
+      "description": "Ao soltar o escudo no chão, ele permanece de pé. Enquanto estiver a até 1 metro dele, você pode realizar a ação Proteger-se e receber seus bônus de Defesa Ativa, mesmo sem empunhá-lo."
+    },
+    {
+      "id": "equip-acessorio-bandoleira",
+      "name": "Bandoleira",
+      "type": "accessory",
+      "group": "Acessórios",
+      "data": {
+        "spaces": 1,
+        "compatibleWith": "Qualquer Equipamento",
+        "equipped": false,
+        "usesEnabled": false
+      },
+      "description": "O equipamento recebe o traço Saque Rápido."
+    },
+    {
+      "id": "equip-acessorio-silenciador",
+      "name": "Silenciador",
+      "type": "accessory",
+      "group": "Acessórios",
+      "data": {
+        "spaces": 1,
+        "compatibleWith": "Armas de Fogo",
+        "equipped": false,
+        "usesEnabled": false
+      },
+      "description": "A arma recebe o traço Silenciosa."
+    },
+    {
+      "id": "equip-acessorio-extensor",
+      "name": "Extensor",
+      "type": "accessory",
+      "group": "Acessórios",
+      "data": {
+        "spaces": 1,
+        "compatibleWith": "Corporal",
+        "equipped": false,
+        "usesEnabled": false
+      },
+      "description": "Imediatamente antes de realizar uma ação com o traço Ataque com a arma, você pode usar uma Reação para aumentar seu Alcance Corporal em 1m."
+    },
+    {
+      "id": "equip-acessorio-protetor-mao",
+      "name": "Protetor de Mão",
+      "type": "accessory",
+      "group": "Acessórios",
+      "data": {
+        "spaces": 1,
+        "compatibleWith": "Corporal · Coronhada",
+        "equipped": false,
+        "usesEnabled": false
+      },
+      "description": "A arma recebe o traço Aparar."
+    },
+    {
+      "id": "equip-acessorio-guarda-defletora",
+      "name": "Guarda Defletora",
+      "type": "accessory",
+      "group": "Acessórios",
+      "data": {
+        "spaces": 1,
+        "compatibleWith": "Corporal",
+        "equipped": false,
+        "usesEnabled": false
+      },
+      "description": "A arma recebe o traço Defletir."
+    },
+    {
+      "id": "equip-acessorio-joelheiras",
+      "name": "Joelheiras",
+      "type": "accessory",
+      "group": "Acessórios",
+      "data": {
+        "spaces": 1,
+        "compatibleWith": "Armaduras",
+        "equipped": false,
+        "usesEnabled": false
+      },
+      "description": "Ao usar sua Fortitude para reduzir dano de queda com o reflexo Amortecer Queda ou a reação Aterrissar, você pode usar o valor de Proteção da armadura, em vez de apenas Fortitude."
+    },
+    {
+      "id": "equip-acessorio-estojo-emergencia",
+      "name": "Estojo de Emergência",
+      "type": "accessory",
+      "group": "Acessórios",
+      "data": {
+        "spaces": 1,
+        "compatibleWith": "Kits",
+        "equipped": false,
+        "usesEnabled": false
+      },
+      "description": "Ao utilizar o kit em uma ação, você pode usar uma reação e gastar 5 usos adicionais para receber +1 dado no teste."
+    },
+    {
+      "id": "equip-acessorio-estojo-organizado",
+      "name": "Estojo Organizado",
+      "type": "accessory",
+      "group": "Acessórios",
+      "data": {
+        "spaces": 1,
+        "compatibleWith": "Kits",
+        "equipped": false,
+        "usesEnabled": false
+      },
+      "description": "Ao utilizar o kit em uma ação, você pode gastar uma reação para escolher um dos seguintes benefícios: reduzir em 1 o gasto de usos do kit; ou ignorar os usos adicionais gastos em decorrência dos críticos do teste. O gasto mínimo do kit continua sendo 1 uso."
+    },
+    {
+      "id": "equip-acessorio-flecha-flamejante",
+      "name": "Flecha Flamejante",
+      "type": "accessory",
+      "group": "Acessórios",
+      "data": {
+        "spaces": 1,
+        "compatibleWith": "Flechas",
+        "equipped": false,
+        "usesEnabled": false
+      },
+      "description": "Ao realizar um ataque utilizando essa munição, pode usar uma Reação para o ataque receber o traço Incendiária."
+    }
+  ]
+}

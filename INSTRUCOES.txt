@@ -1,0 +1,40 @@
+A&A FICHAS 0.4.22 - INSTRUÇÕES RÁPIDAS
+
+1. Extraia a pasta aa-fichas.
+2. No Windows, execute INICIAR.bat.
+3. O navegador abrirá em http://localhost:8000.
+4. Para encerrar o servidor, pressione Ctrl+C na janela do terminal.
+
+Não abra index.html diretamente pelo explorador de arquivos. O projeto usa módulos JavaScript e IndexedDB; precisa de um servidor local.
+
+Na biblioteca, use a lupa para pesquisar fichas, o botão Pastas para selecionar e organizar pastas e Filtros para alterar categoria, etiqueta, ordenação e densidade da grade. Ao criar uma ficha, preencha identificação, imagem (opcional), categoria, pasta e etiquetas. Para editar esses dados depois, clique na imagem do personagem dentro da ficha ou escolha Dados básicos no menu do cartão da biblioteca. Depois de salvar, o editor completo abre automaticamente. A ficha é salva automaticamente neste navegador e neste dispositivo.
+
+Use o menu de três pontos no cabeçalho para exportar a biblioteca. Nos cartões, os três pontos aparecem ao passar o mouse (ou permanecem visíveis em telas sensíveis ao toque). Guarde esse arquivo de backup fora da pasta do navegador.
+
+A barra de Ferimentos e Estresses mostra o total, incluindo pontos crônicos. A capacidade do inventário é exibida em segmentos; em Suprimentos, ative Controlar usos para mostrar o contador de usos restantes.
+
+Esta versão ainda não possui login, nuvem, sincronização, compartilhamento real, rolagens automatizadas ou integração direta com o Owlbear. O editor usa a estrutura da ficha da extensão como referência, mas ainda não implementa todas as funções de jogo da extensão.
+
+O arquivo supabase/schema.sql é apenas uma preparação para a futura versão online e não deve ser executado nesta etapa.
+
+
+
+CONTEÚDO (0.4.21)
+A opção Conteúdo fica no menu de três pontos da biblioteca. O catálogo é dividido em Poderes, Rituais e Equipamentos. É possível pesquisar, editar, criar, excluir e exportar o conteúdo em JSON.
+
+Para atualizar o catálogo sem substituir o site, use Importar JSON dentro de Conteúdo. Um arquivo completo usa `mode: "replace"` e substitui as três listas do catálogo. Um arquivo incremental usa `mode: "merge"` e pode conter apenas as listas alteradas; itens com o mesmo `id` são atualizados, IDs novos são adicionados e `{ "id": "...", "_delete": true }` remove um item.
+
+Ao clicar em Adicionar na ficha, pesquise o item no catálogo ou escolha Adicionar em branco. No seletor, use o botão ao lado da busca para alternar entre mostrar apenas os títulos e exibir as descrições completas. O item selecionado é copiado para a ficha; a partir daí, as edições ficam independentes do catálogo.
+
+
+REORDENAÇÃO E TRAÇOS (0.4.21)
+Na ficha, use a alça com seis pontos, posicionada à esquerda da seta de expandir/recolher, para arrastar o item dentro da própria lista. Também é possível focar a alça e usar as setas para cima/baixo. Equipamentos com o traço Aparar ou Defletir recebem +1 no respectivo valor de reação; as opções Aparar e Defletir precisam estar ativadas na área de Defesas para que o bônus entre no cálculo.
+
+RITUAIS, PARÂMETROS E TRAUMAS (0.4.21)
+As modificações dos Rituais usam títulos ## e os círculos adicionais aparecem em etiquetas [[...]]. A ação Troca de Réplicas é formatada como ação interna. Em Perfil, Adicionar em Parâmetros ou Traumas cria diretamente um cartão em branco e abre o campo de nome.
+
+ACESSÓRIOS (0.4.21)
+Os dez Acessórios da Alpha 0.8 ocupam 1 Espaço cada. A biblioteca migra automaticamente registros antigos ainda marcados como não especificados. Valores que já tenham sido ajustados manualmente para um número diferente de zero são preservados.
+
+BIBLIOTECA E PERÍCIAS (0.4.21)
+A biblioteca utiliza somente a grade; escolha entre densidade Grande ou Pequena em Filtros. As Especialidades aparecem em ordem alfabética, preenchendo a primeira coluna de cima para baixo e depois a segunda. Na Alpha 0.8, Faca possui Defletir; os traços Aparar e Defletir foram revisados e corrigidos no catálogo local automaticamente.

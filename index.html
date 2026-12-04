@@ -1,381 +1,261 @@
 <!doctype html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#171717" />
-    <title>Ficha Agentes &amp; Aparições</title>
-  </head>
-  <body>
-    <main id="app" class="settings-page main-extension-page">
-      <nav class="main-tabs" aria-label="Abas da extensão">
-        <button class="main-tab active" type="button" data-main-tab="initiative-view" aria-selected="true">Iniciativa</button>
-        <button class="main-tab chat-main-tab" type="button" data-main-tab="roll-history-view" aria-selected="false">CHAT<span id="chat-unread-count" class="chat-unread-count" aria-live="polite" aria-atomic="true" hidden>0</span></button>
-        <button class="main-tab settings-icon-tab" type="button" data-main-tab="settings-view" aria-label="Configurações" title="Configurações" aria-selected="false">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false">
-            <path d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.07-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.49.49 0 0 0-.6-.22l-2.39.96a7.03 7.03 0 0 0-1.63-.95l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84a.48.48 0 0 0-.48.41l-.36 2.54c-.59.23-1.14.55-1.63.95l-2.39-.96a.48.48 0 0 0-.6.22L2.62 8.84a.48.48 0 0 0 .12.64l2.03 1.58c-.05.31-.07.63-.07.94s.02.63.07.94l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32a.49.49 0 0 0 .6.22l2.39-.96c.49.4 1.04.72 1.63.95l.36 2.54a.48.48 0 0 0 .48.41h3.84a.48.48 0 0 0 .48-.41l.36-2.54c.59-.23 1.14-.55 1.63-.95l2.39.96a.48.48 0 0 0 .6-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" />
-          </svg>
-        </button>
-      </nav>
-      <dialog id="initiative-resource-settings-dialog" class="confirm-dialog settings-edit-dialog" aria-labelledby="initiative-resource-settings-title">
-        <h2 id="initiative-resource-settings-title">Limites de Ferimentos e Estresses</h2>
-        <section class="resource-config-section">
-            <h3>Ferimentos</h3>
-            <div class="resource-config-grid">
-              <div class="resource-config-labels"><span>Machucado</span><span>Inconsciente</span><span>Morto</span></div>
-              <div class="resource-config-values"><input id="detail-config-wounds-hurt" aria-label="Limite de Ferimentos para Machucado" type="number" min="1" max="9999" value="5" /><input id="detail-config-wounds-unconscious" aria-label="Limite de Ferimentos para Inconsciente" type="number" min="1" max="9999" value="10" /><input id="detail-config-wounds-dead" aria-label="Limite de Ferimentos para Morto" type="number" min="1" max="9999" value="20" /></div>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="Biblioteca de personagens de Agentes & Aparições.">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+  <title>A&A Fichas</title>
+</head>
+<body>
+  <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14m-6-6 6 6 6-6"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5m7 7-7-7 7-7"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10m-7 6h4"/><circle cx="8" cy="6" r="1.5"/><circle cx="15" cy="12" r="1.5"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H10l2 2h6.5A2.5 2.5 0 0 1 21 9.5v8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/></symbol>
+    <symbol id="i-folder-plus" viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H10l2 2h6.5A2.5 2.5 0 0 1 21 9.5v8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><path d="M12 10v6m-3-3h6"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4m-6.6 9.4 6.6 2.2"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="m14 5 5 5M4 20l4.2-.8L20 7.4 16.6 4 4.8 15.8z"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></symbol>
+    <symbol id="i-archive" viewBox="0 0 24 24"><path d="M4 4h16v4H4zM5 8v12h14V8m-9 4h4"/></symbol>
+    <symbol id="i-restore" viewBox="0 0 24 24"><path d="M4 4v6h6M5 10a8 8 0 1 1 1.5 7"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 19v2h16v-2"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 19v2h16v-2"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M10 2h4l.55 2.5a7.9 7.9 0 0 1 1.8 1.05l2.45-.65 2 3.46-1.9 1.75a8 8 0 0 1 0 2.1l1.9 1.75-2 3.46-2.45-.65a7.9 7.9 0 0 1-1.8 1.05L14 20h-4l-.55-2.18a7.9 7.9 0 0 1-1.8-1.05l-2.45.65-2-3.46 1.9-1.75a8 8 0 0 1 0-2.1L3.2 8.36l2-3.46 2.45.65a7.9 7.9 0 0 1 1.8-1.05z"/><circle cx="12" cy="11.5" r="3"/></symbol>
+    <symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/></symbol>
+    <symbol id="i-grip" viewBox="0 0 24 24"><circle cx="8" cy="5" r="1.2"/><circle cx="16" cy="5" r="1.2"/><circle cx="8" cy="12" r="1.2"/><circle cx="16" cy="12" r="1.2"/><circle cx="8" cy="19" r="1.2"/><circle cx="16" cy="19" r="1.2"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12s3.3-6 9.5-6 9.5 6 9.5 6-3.3 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="m3 3 18 18M10.6 6.2A10 10 0 0 1 12 6c6.2 0 9.5 6 9.5 6a16 16 0 0 1-3.1 3.8M6.2 6.3C3.8 7.8 2.5 12 2.5 12s3.3 6 9.5 6c1.3 0 2.5-.3 3.5-.8"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  </svg>
+
+  <main class="app" id="app">
+    <header class="topbar" aria-label="Cabeçalho da biblioteca">
+      <a class="brand" href="./" aria-label="A&A Fichas, biblioteca">
+        <span class="brand-mark">A&amp;A</span>
+        <span class="brand-name">Fichas</span>
+      </a>
+      <div class="header-actions">
+        <div class="header-library-tools" aria-label="Ferramentas da biblioteca">
+          <div class="search-expand">
+            <button class="header-tool-button" id="search-toggle" type="button" aria-label="Pesquisar fichas" title="Pesquisar fichas" aria-expanded="false" aria-controls="search-wrap"><svg aria-hidden="true" focusable="false"><use href="#i-search"/></svg></button>
+            <label class="search search-inline" id="search-wrap" hidden>
+              <input id="search" type="search" placeholder="Buscar fichas..." aria-label="Buscar por nome, classe, organização ou etiqueta" autocomplete="off">
+              <button class="clear-search" id="clear-search" type="button" aria-label="Limpar pesquisa"><svg aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button>
+            </label>
+          </div>
+          <button class="header-tool-button folders-trigger" id="folders-trigger" type="button" aria-label="Abrir pastas" title="Pastas" aria-haspopup="dialog" aria-controls="folders-modal"><svg aria-hidden="true" focusable="false"><use href="#i-folder"/></svg><span class="sr-only">Pastas</span></button>
+          <div class="filter-popover-wrap">
+            <button class="header-tool-button filter-trigger" id="filter-trigger" type="button" aria-label="Filtros" title="Filtros" aria-expanded="false" aria-haspopup="dialog" aria-controls="filter-popover"><svg aria-hidden="true" focusable="false"><use href="#i-filter"/></svg><span class="sr-only">Filtros</span><span id="filter-active-count"></span></button>
+            <div class="filter-popover" id="filter-popover" role="dialog" aria-label="Filtros e visualização" hidden>
+              <div class="filter-choice-group"><div class="filter-choice-wrap"><button class="filter-choice-trigger" type="button" data-open-filter-choice="kind" aria-expanded="false"><span id="kind-choice-label">Todas as Categorias</span><svg aria-hidden="true"><use href="#i-chevron"/></svg></button><div class="filter-choice-options" id="kind-choice-options" hidden><button type="button" data-filter-choice-value="all" data-filter-choice="kind">Todas as Categorias</button><button type="button" data-filter-choice-value="agent" data-filter-choice="kind">Agentes</button><button type="button" data-filter-choice-value="threat" data-filter-choice="kind">Ameaças</button></div></div></div>
+              <div class="filter-choice-group"><div class="filter-choice-wrap"><button class="filter-choice-trigger" type="button" data-open-filter-choice="tag" aria-expanded="false"><span id="tag-choice-label">Todas Etiquetas</span><svg aria-hidden="true"><use href="#i-chevron"/></svg></button><div class="filter-choice-options" id="tag-choice-options" hidden></div></div></div>
+              <div class="filter-choice-group"><div class="filter-choice-wrap"><button class="filter-choice-trigger" type="button" data-open-filter-choice="sort" aria-expanded="false"><span id="sort-choice-label">Ordem de: Mais recentes</span><svg aria-hidden="true"><use href="#i-chevron"/></svg></button><div class="filter-choice-options" id="sort-choice-options" hidden><button type="button" data-filter-choice-value="updated" data-filter-choice="sort">Mais recentes</button><button type="button" data-filter-choice-value="created" data-filter-choice="sort">Criados recentemente</button><button type="button" data-filter-choice-value="az" data-filter-choice="sort">Nome: A–Z</button><button type="button" data-filter-choice-value="za" data-filter-choice="sort">Nome: Z–A</button><button type="button" data-filter-choice-value="manual" data-filter-choice="sort">Ordem manual</button></div></div></div>
+              <div class="filter-choice-group"><div class="filter-choice-wrap"><button class="filter-choice-trigger" type="button" data-open-filter-choice="density" aria-expanded="false"><span id="density-choice-label">Densidade Grande</span><svg aria-hidden="true"><use href="#i-chevron"/></svg></button><div class="filter-choice-options" id="density-choice-options" hidden><button type="button" data-filter-choice-value="comfortable" data-filter-choice="density">Grande</button><button type="button" data-filter-choice-value="compact" data-filter-choice="density">Pequena</button></div></div></div>
+              <button class="text-button" id="clear-all-filters" type="button">Limpar filtros</button>
+              <select id="kind-filter" hidden><option value="all">Todos</option><option value="agent">Agentes</option><option value="threat">Ameaças</option></select>
+              <select id="tag-filter" hidden><option value="all">Todas as etiquetas</option></select>
+              <select id="sort" hidden><option value="updated">Última edição</option><option value="created">Data de criação</option><option value="az">Nome: A–Z</option><option value="za">Nome: Z–A</option><option value="manual">Ordem manual</option></select>
             </div>
-            <div class="chronic-stepper-row"><span>Ferimentos Crônicos</span><div class="resource-tracker-stepper"><button type="button" data-detail-chronic="wounds" data-resource-delta="-1" aria-label="Diminuir Ferimentos Crônicos">‹</button><output id="detail-config-wounds-chronic-value">0</output><button type="button" data-detail-chronic="wounds" data-resource-delta="1" aria-label="Aumentar Ferimentos Crônicos">›</button></div></div>
-          </section>
-        <section class="resource-config-section">
-            <h3>Estresses</h3>
-            <div class="resource-config-grid">
-              <div class="resource-config-labels"><span>Estressado</span><span>Enlouquecendo</span><span>Insano</span></div>
-              <div class="resource-config-values"><input id="detail-config-stress-stressed" aria-label="Limite de Estresses para Estressado" type="number" min="1" max="9999" value="5" /><input id="detail-config-stress-losing-mind" aria-label="Limite de Estresses para Enlouquecendo" type="number" min="1" max="9999" value="10" /><input id="detail-config-stress-insane" aria-label="Limite de Estresses para Insano" type="number" min="1" max="9999" value="20" /></div>
+          </div>
+          <button class="header-tool-button new-button" id="new-character" type="button" aria-label="Nova ficha" title="Nova ficha"><svg aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></button>
+        </div>
+        <div class="library-menu-wrap">
+          <button class="icon-button" id="library-menu-button" type="button" aria-label="Opções da biblioteca" title="Opções da biblioteca" aria-expanded="false" aria-controls="library-menu"><svg aria-hidden="true" focusable="false"><use href="#i-more"/></svg></button>
+          <div class="library-menu" id="library-menu" hidden>
+            <button type="button" data-library-action="content"><svg aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>Conteúdo</button>
+            <button type="button" data-library-action="backup"><svg aria-hidden="true" focusable="false"><use href="#i-download"/></svg>Exportar biblioteca</button>
+            <button type="button" data-library-action="restore"><svg aria-hidden="true" focusable="false"><use href="#i-upload"/></svg>Importar ficha ou backup</button>
+            <button type="button" data-library-action="remove-demos"><svg aria-hidden="true" focusable="false"><use href="#i-trash"/></svg>Remover fichas de exemplo</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="library-content">
+      <div class="grid-head"><span id="folder-heading" class="sr-only">Biblioteca</span><div id="active-filter-chips" class="active-filter-chips" aria-live="polite"></div></div>
+      <div class="bulk-toolbar" id="bulk-toolbar" hidden><span id="bulk-count">0 selecionados</span><label class="bulk-move-label"><span class="sr-only">Mover selecionados para</span><select id="bulk-move-folder"><option value="">Sem pasta</option></select></label><button type="button" data-bulk="move">Mover</button><label class="bulk-tag-add"><span class="sr-only">Nova etiqueta para selecionados</span><input id="bulk-add-tag" maxlength="35" placeholder="Nova etiqueta"></label><button type="button" data-bulk="add-tag">Adicionar etiqueta</button><label class="bulk-tag-remove"><span class="sr-only">Etiqueta a remover</span><select id="bulk-remove-tag"><option value="">Remover etiqueta…</option></select></label><button type="button" data-bulk="remove-tag">Remover</button><button type="button" data-bulk="archive">Arquivar</button><button type="button" data-bulk="export">Exportar</button><button type="button" data-bulk="delete">Excluir</button><button type="button" data-bulk="cancel">Cancelar</button></div><div class="character-grid" id="character-grid" aria-label="Personagens"></div>
+    </section>
+
+  </main>
+
+  <main id="sheet-workspace" class="sheet-workspace" hidden aria-label="Editor de ficha"></main>
+
+  <input id="backup-file" class="sr-only" type="file" accept=".json,.html,.htm,application/json,text/html">
+  <input id="content-import-file" class="sr-only" type="file" accept=".json,application/json">
+
+  <!-- Criar personagem e editar dados básicos -->
+  <div class="backdrop" id="character-modal" hidden>
+    <form class="modal modal-create" id="character-form" aria-labelledby="character-modal-title" autocomplete="off">
+      <div class="modal-heading">
+        <h2 id="character-modal-title">Nova ficha</h2>
+        <button type="button" class="modal-close" data-close-modal aria-label="Fechar"><svg aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="basic-form-layout">
+        <section class="basic-image-column" aria-label="Imagem do personagem">
+          <div class="cover-crop-stage" id="cover-crop-stage">
+            <div class="cover-preview" id="cover-preview" aria-label="Área de enquadramento da imagem">
+              <div class="cover-placeholder">A&amp;A</div>
+              <button class="crop-handle crop-handle-tl" type="button" data-crop-handle aria-label="Ajustar zoom pelo canto superior esquerdo"></button>
+              <button class="crop-handle crop-handle-tr" type="button" data-crop-handle aria-label="Ajustar zoom pelo canto superior direito"></button>
+              <button class="crop-handle crop-handle-bl" type="button" data-crop-handle aria-label="Ajustar zoom pelo canto inferior esquerdo"></button>
+              <button class="crop-handle crop-handle-br" type="button" data-crop-handle aria-label="Ajustar zoom pelo canto inferior direito"></button>
             </div>
-            <div class="chronic-stepper-row"><span>Estresses Crônicos</span><div class="resource-tracker-stepper"><button type="button" data-detail-chronic="stress" data-resource-delta="-1" aria-label="Diminuir Estresses Crônicos">‹</button><output id="detail-config-stress-chronic-value">0</output><button type="button" data-detail-chronic="stress" data-resource-delta="1" aria-label="Aumentar Estresses Crônicos">›</button></div></div>
-          </section>
-        <div class="confirm-dialog-actions"><button id="cancel-initiative-resource-settings" type="button" class="confirm-cancel">Cancelar</button><button id="save-initiative-resource-settings" type="button" class="confirm-destructive">Salvar</button></div>
-      </dialog>
-
-      <section id="initiative-view" class="main-tab-panel">
-        <header class="initiative-heading">
-          <h2>Ordem de iniciativa</h2>
-          <button id="toggle-initiative-details" class="initiative-details-toggle" type="button" aria-label="Mostrar status detalhado" title="Mostrar status detalhado" aria-pressed="false" hidden>
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
-          </button>
-        </header>
-        <div class="initiative-scroll-area">
-          <div id="initiative-list" class="initiative-list" aria-live="polite"></div>
-          <div id="initiative-empty" class="initiative-empty">
-            <strong>Nenhum personagem na iniciativa</strong>
+            <button class="crop-rotate-handle" type="button" data-crop-rotate aria-label="Girar imagem" title="Arraste para girar. Use as setas do teclado para ajustar em passos de 5 graus." aria-keyshortcuts="ArrowLeft ArrowRight"></button>
           </div>
-        </div>
-        <div class="initiative-footer">
-          <p id="initiative-notice" class="notice" role="status" aria-live="polite">Carregando iniciativa da sala…</p>
-          <div class="round-controls">
-            <button id="previous-turn" class="turn-arrow" type="button" aria-label="Turno anterior" title="Turno anterior">‹</button>
-            <button id="round-button" class="round-button" type="button" aria-expanded="false">Rodada 1</button>
-            <button id="next-turn" class="turn-arrow" type="button" aria-label="Próximo turno" title="Próximo turno">›</button>
-          </div>
-          <div id="round-actions" class="round-actions" hidden>
-            <button id="reset-rounds" type="button">Resetar rodadas</button>
-          </div>
-        </div>
-      </section>
-
-      <section id="roll-history-view" class="main-tab-panel" hidden>
-        <div class="log-roll-toolbar" aria-label="Rolar dados manualmente">
-          <div id="log-roll-buttons" class="log-roll-buttons">
-            <button type="button" data-roll-dice="1" aria-label="Rolar um d10">I</button>
-            <button type="button" data-roll-dice="2" aria-label="Rolar dois d10">II</button>
-            <button type="button" data-roll-dice="3" aria-label="Rolar três d10">III</button>
-            <button type="button" data-roll-dice="4" aria-label="Rolar quatro d10">IV</button>
-            <button type="button" data-roll-dice="5" aria-label="Rolar cinco d10">V</button>
-          </div>
-          <button id="clear-log-button" class="reset-sheet-button log-clear-button" type="button" aria-label="Limpar CHAT" title="Limpar CHAT" hidden>
-            <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false">
-              <path d="M4 7h16M9 7V4h6v3m-9 0 1 13h10l1-13M10 11v5m4-5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </button>
-        </div>
-        <div id="roll-history-list" class="roll-history-list" aria-live="polite"></div>
-        <div id="roll-history-empty" class="initiative-empty">
-          <strong>Nenhuma mensagem no CHAT</strong>
-        </div>
-        <form id="chat-composer" class="chat-composer" aria-label="Enviar mensagem no CHAT">
-          <textarea id="chat-input" rows="1" maxlength="2000" placeholder="Escreva uma mensagem... Use [[1d10]] ou [[Percepção]]" aria-label="Mensagem para o CHAT"></textarea>
-          <button id="chat-send" type="submit" aria-label="Enviar mensagem" title="Enviar mensagem">Enviar</button>
-        </form>
-      </section>
-
-      <section id="settings-view" class="main-tab-panel" hidden>
-        <nav class="settings-subtabs settings-primary-tabs" aria-label="Configurações da extensão">
-          <button id="settings-config-tab" class="settings-subtab active" type="button" data-settings-tab="settings-config-pane" aria-controls="settings-config-pane" aria-selected="true">Configurações</button>
-          <button id="settings-tutorial-tab" class="settings-subtab" type="button" data-settings-tab="settings-tutorial-pane" aria-controls="settings-tutorial-pane" aria-selected="false">Tutorial</button>
-        </nav>
-        <div id="settings-config-pane" data-settings-pane>
-        <section id="token-appearance-panel" class="panel settings-panel">
-          <div class="panel-heading">
-            <h2>Aparência dos Tokens</h2>
-            <button class="collapse-toggle" type="button" data-collapse-target="token-appearance-content" aria-expanded="true" aria-label="Esconder Aparência dos Tokens">−</button>
-            <button id="reset-token-appearance" class="reset-sheet-button" type="button" aria-label="Restaurar aparência padrão dos tokens" title="Restaurar aparência padrão dos tokens">
-              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
-                <path d="M4 7h16M9 7V4h6v3m-9 0 1 13h10l1-13M10 11v5m4-5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </button>
-          </div>
-          <div id="token-appearance-content" class="collapsible-content">
-            <div class="appearance-layout-controls" aria-label="Disposição">
-              <div class="appearance-layout-placement-grid">
-                <select id="bar-placement" aria-label="Posição dos status">
-                  <option value="top">Status em cima</option>
-                  <option value="bottom">Status em baixo</option>
-                </select>
-                <select id="name-placement" aria-label="Posição do nome">
-                  <option value="top">Nome em cima</option>
-                  <option value="bottom">Nome em baixo</option>
-                </select>
-              </div>
-              <div class="appearance-layout-alignment-grid">
-                <select id="name-alignment" aria-label="Alinhamento do nome">
-                  <option value="left">Nome à esquerda</option><option value="center">Nome ao centro</option><option value="right">Nome à direita</option>
-                </select>
-                <select id="defense-alignment" aria-label="Alinhamento das defesas">
-                  <option value="left">Defesas à esquerda</option><option value="center">Defesas ao centro</option><option value="right">Defesas à direita</option>
-                </select>
-                <select id="bar-alignment" aria-label="Alinhamento das barras">
-                  <option value="left">Barras à esquerda</option><option value="center">Barras ao centro</option><option value="right">Barras à direita</option>
-                </select>
-              </div>
+          <input id="cover-file" class="sr-only" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif,image/bmp,image/svg+xml">
+          <div class="cover-image-actions">
+            <label class="file-pick crop-action-primary" for="cover-file"><svg aria-hidden="true" focusable="false"><use href="#i-image"/></svg>Adicionar imagem</label>
+            <div class="cover-secondary-actions">
+              <button class="crop-action-secondary" id="reset-cover-crop" type="button">Restaurar enquadramento</button>
+              <button class="crop-action-secondary" id="remove-cover" type="button">Remover imagem</button>
             </div>
-
-            <section id="token-appearance-preview" class="token-appearance-preview" aria-label="Pré-visualização interativa da aparência dos tokens">
-
-              <div class="appearance-preview-stage" data-status-placement="bottom" data-name-placement="bottom">
-                <div class="appearance-preview-slot" data-preview-side="above" aria-label="Elementos acima do token">
-                  <button type="button" class="appearance-preview-name" data-appearance-preview-target="names" data-appearance-control="name-color" title="Personalizar nome">Nome do Personagem</button>
-                  <div class="appearance-preview-bars">
-                    <button type="button" class="appearance-preview-bar appearance-preview-wounds" data-appearance-preview-target="bars" aria-label="Personalizar a barra de Ferimentos" title="Personalizar barras">
-                      <span class="appearance-preview-fill" aria-hidden="true"></span><strong>3</strong>
-                    </button>
-                    <button type="button" class="appearance-preview-bar appearance-preview-stress" data-appearance-preview-target="bars" aria-label="Personalizar a barra de Estresses" title="Personalizar barras">
-                      <span class="appearance-preview-fill" aria-hidden="true"></span><strong>2</strong>
-                    </button>
-                  </div>
-                  <div class="appearance-preview-defenses">
-                    <button type="button" data-appearance-preview-target="defenses" data-appearance-control="evasion-background-color" data-preview-defense="evasion" title="Personalizar Evasão">EVA 12</button>
-                    <button type="button" data-appearance-preview-target="defenses" data-appearance-control="protection-background-color" data-preview-defense="protection" title="Personalizar Proteção">PRO 3</button>
-                    <button type="button" data-appearance-preview-target="defenses" data-appearance-control="conviction-background-color" data-preview-defense="conviction" title="Personalizar Convicção">CON 8</button>
-                  </div>
-                </div>
-                <div class="appearance-preview-token-width" aria-label="Referência da largura do token">
-                  <span class="appearance-preview-token-glyph" aria-hidden="true">T</span>
-                  <span class="appearance-preview-width-caption">Largura do token</span>
-                </div>
-                <div class="appearance-preview-slot" data-preview-side="below" aria-label="Elementos abaixo do token"></div>
-              </div>
-            </section>
-
-
-            <dialog id="appearance-bars-dialog" class="confirm-dialog settings-edit-dialog appearance-editor-dialog appearance-bars-dialog" aria-labelledby="appearance-bars-title">
-              <div class="appearance-editor-heading"><h2 id="appearance-bars-title">Barras</h2><button type="button" class="appearance-dialog-close-icon" data-close-appearance-dialog="appearance-bars-dialog" aria-label="Fechar">×</button></div>
-              <div class="appearance-bar-color-list">
-                <div class="appearance-bar-color-row" aria-label="Cores de Ferimentos">
-                  <label class="appearance-bar-color-half appearance-color-fill" title="Ferimentos preenchido"><input id="wounds-color" type="color" value="#c84b56" aria-label="Preenchimento de Ferimentos" /></label>
-                  <label class="appearance-bar-color-half appearance-color-empty" title="Ferimentos vazio"><input id="wounds-background-color" type="color" value="#d9878d" aria-label="Fundo de Ferimentos" /></label>
-                  <span class="appearance-bar-color-name">Ferimentos</span>
-                </div>
-                <div class="appearance-bar-color-row" aria-label="Cores de Estresses">
-                  <label class="appearance-bar-color-half appearance-color-fill" title="Estresses preenchido"><input id="stress-color" type="color" value="#397fc4" aria-label="Preenchimento de Estresses" /></label>
-                  <label class="appearance-bar-color-half appearance-color-empty" title="Estresses vazio"><input id="stress-background-color" type="color" value="#87b3e2" aria-label="Fundo de Estresses" /></label>
-                  <span class="appearance-bar-color-name">Estresses</span>
-                </div>
-              </div>
-              <div class="appearance-compact-options appearance-bar-options">
-                <select id="bar-size" aria-label="Tamanho das barras"><option value="small">Barras pequenas</option><option value="large">Barras grandes</option></select>
-                <label class="appearance-color-chip appearance-text-color-chip" title="Cor dos números"><input id="bar-text-color" type="color" value="#ffffff" aria-label="Cor dos números" /><span>Aa</span></label>
-                <select id="bar-font" class="font-choice" aria-label="Fonte dos números"><option value="sans-serif">Fonte padrão</option><option value="Arial">Arial</option><option value="serif">Serifada</option><option value="Georgia">Georgia</option><option value="Times New Roman">Times New Roman</option><option value="monospace">Monoespaçada</option><option value="Courier New">Courier New</option><option value="cursive">Manuscrita</option></select>
-              </div>
-            </dialog>
-
-            <dialog id="appearance-defenses-dialog" class="confirm-dialog settings-edit-dialog appearance-editor-dialog appearance-defenses-dialog" aria-labelledby="appearance-defenses-title">
-              <div class="appearance-editor-heading"><h2 id="appearance-defenses-title">Defesas</h2><button type="button" class="appearance-dialog-close-icon" data-close-appearance-dialog="appearance-defenses-dialog" aria-label="Fechar">×</button></div>
-              <div class="appearance-compact-options appearance-defense-colors">
-                <label class="appearance-color-chip appearance-defense-color-chip" title="Evasão"><input id="evasion-background-color" type="color" value="#7198c8" aria-label="Cor de EVA" /><span>EVA</span></label>
-                <label class="appearance-color-chip appearance-defense-color-chip" title="Proteção"><input id="protection-background-color" type="color" value="#70a783" aria-label="Cor de PRO" /><span>PRO</span></label>
-                <label class="appearance-color-chip appearance-defense-color-chip" title="Convicção"><input id="conviction-background-color" type="color" value="#ac913e" aria-label="Cor de CON" /><span>CON</span></label>
-              </div>
-              <div class="appearance-compact-options appearance-defense-options">
-                <select id="defense-size" aria-label="Tamanho das defesas"><option value="small">Defesas pequenas</option><option value="large">Defesas grandes</option></select>
-                <label class="appearance-color-chip appearance-text-color-chip" title="Cor do texto das defesas"><input id="defense-color" type="color" value="#ffffff" aria-label="Cor do texto das defesas" /><span>Aa</span></label>
-                <select id="defense-font" class="font-choice" aria-label="Fonte das defesas"><option value="sans-serif">Fonte padrão</option><option value="Arial">Arial</option><option value="serif">Serifada</option><option value="Georgia">Georgia</option><option value="Times New Roman">Times New Roman</option><option value="monospace">Monoespaçada</option><option value="Courier New">Courier New</option><option value="cursive">Manuscrita</option></select>
-              </div>
-            </dialog>
-
-            <dialog id="appearance-names-dialog" class="confirm-dialog settings-edit-dialog appearance-editor-dialog appearance-names-dialog" aria-labelledby="appearance-names-title">
-              <div class="appearance-editor-heading"><h2 id="appearance-names-title">Nome do Personagem</h2><button type="button" class="appearance-dialog-close-icon" data-close-appearance-dialog="appearance-names-dialog" aria-label="Fechar">×</button></div>
-              <div class="appearance-name-size-control">
-                <span>Tamanho <output id="name-size-percent-value" for="name-size">0%</output></span>
-                <input id="name-size" type="range" min="0" max="100" step="1" value="0" aria-label="Tamanho do nome" />
-              </div>
-              <div class="appearance-compact-options appearance-name-options">
-                <label class="appearance-color-chip appearance-text-color-chip" title="Cor do nome"><input id="name-color" type="color" value="#ffffff" aria-label="Cor do nome" /><span>Aa</span></label>
-                <select id="name-font" class="font-choice" aria-label="Fonte do nome"><option value="sans-serif">Fonte padrão</option><option value="Arial">Arial</option><option value="serif">Serifada</option><option value="Georgia">Georgia</option><option value="Times New Roman">Times New Roman</option><option value="monospace">Monoespaçada</option><option value="Courier New">Courier New</option><option value="cursive">Manuscrita</option></select>
-              </div>
-            </dialog>
           </div>
         </section>
-
-        <section id="initiative-detail-settings-panel" class="panel settings-panel" hidden>
-          <div class="panel-heading">
-            <h2>Iniciativa Detalhada</h2>
-            <button class="collapse-toggle" type="button" data-collapse-target="initiative-details-content" aria-expanded="true" aria-label="Esconder Iniciativa Detalhada">−</button>
+        <section class="basic-fields-column" aria-label="Dados básicos">
+          <div class="field basic-field" data-basic-field="identification">
+            <label for="character-name">Identificação</label>
+            <button class="basic-value" id="character-name-display" type="button" data-basic-view="identification" hidden></button>
+            <input id="character-name" name="name" maxlength="70" required placeholder="Identificação do personagem">
           </div>
-          <div id="initiative-details-content" class="collapsible-content">
-            <section class="initiative-preview-section initiative-preview-section-primary" aria-labelledby="initiative-preview-title">
-              <h3 id="initiative-preview-title">Prévia</h3>
-              <div id="initiative-preview-card" class="initiative-preview-card"></div>
-            </section>
+          <div class="field basic-field" data-basic-field="category">
+            <label for="character-kind">Categoria</label>
+            <button class="basic-value" id="character-kind-display" type="button" data-basic-view="category" hidden></button>
+            <select id="character-kind" name="kind"><option value="agent">Agente</option><option value="threat">Ameaça</option></select>
           </div>
-        </section>
-
-        <dialog id="initiative-skill-dialog" class="confirm-dialog initiative-skill-dialog" aria-labelledby="initiative-skill-dialog-title">
-          <h2 id="initiative-skill-dialog-title">Adicionar perícia</h2>
-          <label class="settings-control" for="initiative-skill-choice">
-            <span>Perícia</span>
-            <select id="initiative-skill-choice"></select>
-          </label>
-          <label class="settings-checkbox-control" for="initiative-skill-passive">
-            <input id="initiative-skill-passive" type="checkbox" checked />
-            <span>Mostrar valor como perícia passiva</span>
-          </label>
-          <div class="initiative-skill-color-setting">
-            <span>Cor personalizada</span>
-            <button id="initiative-skill-color-button" type="button" class="initiative-skill-color-button" aria-label="Escolher cor personalizada para a perícia" title="Escolher cor personalizada"></button>
-            <input id="initiative-skill-color-input" class="initiative-skill-color-input" type="color" value="#e34340" aria-label="Selecionar cor personalizada para a perícia" />
+          <div class="field basic-field" data-basic-field="folder">
+            <label for="character-folder">Pasta</label>
+            <button class="basic-value" id="character-folder-display" type="button" data-basic-view="folder" hidden></button>
+            <select id="character-folder" name="folderId"><option value="">Sem pasta</option></select>
           </div>
-          <div class="confirm-dialog-actions initiative-skill-dialog-actions">
-            <button id="delete-initiative-skill" type="button" class="confirm-cancel initiative-skill-delete" hidden>Remover</button>
-            <button id="cancel-initiative-skill" type="button" class="confirm-cancel">Cancelar</button>
-            <button id="save-initiative-skill" type="button" class="confirm-destructive">Adicionar</button>
-          </div>
-        </dialog>
-
-
-
-        <dialog id="reset-token-appearance-dialog" class="confirm-dialog" aria-labelledby="reset-token-appearance-title" aria-describedby="reset-token-appearance-description">
-          <h2 id="reset-token-appearance-title">Restaurar aparência padrão?</h2>
-          <p id="reset-token-appearance-description">Todas as configurações de aparência dos tokens serão substituídas pelos valores padrão. Isso afeta todos os participantes da sala.</p>
-          <div class="confirm-dialog-actions">
-            <button id="cancel-reset-token-appearance" type="button" class="confirm-cancel">Cancelar</button>
-            <button id="confirm-reset-token-appearance" type="button" class="confirm-destructive">Restaurar padrão</button>
-          </div>
-        </dialog>
-
-        <section class="panel settings-panel theme-settings-panel">
-          <div class="panel-heading">
-            <h2>Aparência Individual</h2>
-            <button class="collapse-toggle" type="button" data-collapse-target="theme-settings-content" aria-expanded="true" aria-label="Esconder Aparência Individual">−</button>
-          </div>
-          <div id="theme-settings-content" class="collapsible-content">
-          <label class="settings-control" for="interface-theme">
-            <span>Estilo</span>
-            <select id="interface-theme">
-              <option value="owlbear">Owlbear</option>
-              <option value="custom">Personalizado</option>
-            </select>
-          </label>
-          <div id="custom-theme-controls" class="custom-theme-controls" hidden>
-            <div class="theme-controls-heading">
-              <h3>Cores</h3>
-              <div class="theme-preset-actions"><select id="saved-theme-styles" aria-label="Estilos salvos"><option value="">Estilos salvos</option></select><button id="save-custom-theme" class="theme-reset-button" type="button">Salvar estilo</button><button id="reset-custom-theme" class="theme-reset-button" type="button">Restaurar padrão</button></div>
-            </div>
-            <div class="theme-color-grid">
-              <label class="theme-color-control" for="theme-color-background"><span>Fundo</span><input id="theme-color-background" data-theme-color="background" type="color" value="#090909" /></label>
-              <label class="theme-color-control" for="theme-color-surface"><span>Painéis</span><input id="theme-color-surface" data-theme-color="surface" type="color" value="#171717" /></label>
-              <label class="theme-color-control" for="theme-color-field"><span>Campos</span><input id="theme-color-field" data-theme-color="field" type="color" value="#101010" /></label>
-              <label class="theme-color-control" for="theme-color-text"><span>Texto</span><input id="theme-color-text" data-theme-color="text" type="color" value="#eef0f3" /></label>
-              <label class="theme-color-control" for="theme-color-muted"><span>Texto secundário</span><input id="theme-color-muted" data-theme-color="muted" type="color" value="#929ba8" /></label>
-              <label class="theme-color-control" for="theme-color-accent"><span>Destaque</span><input id="theme-color-accent" data-theme-color="accent" type="color" value="#e34340" /></label>
-              <label class="theme-color-control" for="theme-color-accent-text"><span>Texto do destaque</span><input id="theme-color-accent-text" data-theme-color="accentText" type="color" value="#ffffff" /></label>
-              <label class="theme-color-control" for="theme-color-heading"><span>Títulos e links</span><input id="theme-color-heading" data-theme-color="heading" type="color" value="#e34340" /></label>
-              <label class="theme-color-control" for="theme-color-border"><span>Bordas</span><input id="theme-color-border" data-theme-color="border" type="color" value="#383838" /></label>
-              <label class="theme-color-control" for="theme-color-traits"><span>Fundo dos traços</span><input id="theme-color-traits" data-theme-color="traitBackground" type="color" value="#f08e8b" /></label>
-              <label class="theme-color-control" for="theme-color-trait-text"><span>Texto dos traços</span><input id="theme-color-trait-text" data-theme-color="traitText" type="color" value="#64181d" /></label>
-              <label class="theme-color-control" for="theme-color-interface-highlight"><span>Destaques da interface</span><input id="theme-color-interface-highlight" data-theme-color="interfaceHighlight" type="color" value="#579866" /></label>
-            </div>
-            <div class="theme-finish-controls">
-              <h3>Acabamento</h3>
-              <label class="theme-range-control" for="theme-transparency">
-                <span>Transparência <output id="theme-transparency-value" for="theme-transparency">0%</output></span>
-                <input id="theme-transparency" data-theme-setting="transparency" type="range" min="0" max="100" step="5" value="0" />
-              </label>
-              <label class="theme-range-control" for="theme-radius">
-                <span>Arredondamento <output id="theme-radius-value" for="theme-radius">8 px</output></span>
-                <input id="theme-radius" data-theme-setting="radius" type="range" min="0" max="16" step="1" value="8" />
-              </label>
-            </div>
-          </div>
+          <div class="field basic-field basic-tags-field" data-basic-field="tags">
+            <span class="basic-field-label">Etiquetas</span>
+            <button class="basic-value basic-tags-value" id="character-tags-display" type="button" data-basic-view="tags" hidden></button>
+            <div class="tag-editor" id="tag-editor"><div class="tag-chips" id="tag-chips"></div><input id="character-tags" name="tags" maxlength="300" placeholder="Adicionar etiqueta" autocomplete="off" list="existing-tags"></div>
+            <datalist id="existing-tags"></datalist>
           </div>
         </section>
-        <p id="settings-notice" class="notice" role="status" aria-live="polite">Carregando configurações…</p>
+      </div>
+      <div class="modal-actions"><button type="button" class="secondary" data-close-modal>Cancelar</button><button type="submit" class="primary" id="save-character">Criar personagem</button></div>
+    </form>
+  </div>
+
+  <!-- Criar pasta -->
+  <div class="backdrop" id="folder-modal" hidden>
+    <form class="modal" id="folder-form" aria-labelledby="folder-modal-title">
+      <div class="modal-heading"><div><h2 id="folder-modal-title">Nova pasta</h2></div><button type="button" class="modal-close" data-close-modal aria-label="Fechar"><svg aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div>
+      <label class="field"><span>Nome da pasta</span><input id="folder-name" maxlength="40" required placeholder="Ex.: Campanha principal"></label>
+      <div class="modal-actions"><button type="button" class="secondary" data-close-modal>Cancelar</button><button type="submit" class="primary">Criar pasta</button></div>
+    </form>
+  </div>
+
+  <!-- Selecionar e organizar pastas -->
+  <div class="backdrop" id="folders-modal" hidden>
+    <section class="modal modal-folder-manager" aria-labelledby="folders-modal-title">
+      <div class="modal-heading"><div><h2 id="folders-modal-title">Pastas</h2></div><button type="button" class="modal-close" data-close-modal aria-label="Fechar"><svg aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div>
+      <div class="folder-system-choices" id="folder-system-choices"></div>
+      <div id="folder-manager-list" class="folder-manager-list" aria-label="Pastas criadas"></div>
+      <div class="modal-actions"><button type="button" class="secondary" id="folder-create-button"><svg aria-hidden="true"><use href="#i-plus"/></svg>Nova pasta</button><button type="button" class="primary" data-close-modal>Concluir</button></div>
+    </section>
+  </div>
+
+  <!-- Editar pasta e gerenciar fichas vinculadas -->
+  <div class="backdrop" id="folder-edit-modal" hidden>
+    <form class="modal modal-folder-edit" id="folder-edit-form" aria-labelledby="folder-edit-title">
+      <div class="modal-heading"><div><h2 id="folder-edit-title">Editar pasta</h2></div><button type="button" class="modal-close" data-close-modal aria-label="Fechar"><svg aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div>
+      <div class="folder-edit-name-wrap">
+        <button type="button" id="folder-edit-name-display" class="view-edit-value" aria-label="Editar nome da pasta"></button>
+        <input id="folder-edit-name" maxlength="40" required hidden aria-label="Nome da pasta">
+      </div>
+      <div class="folder-assignment-heading"><span>Fichas</span></div>
+      <div class="folder-character-list" id="folder-character-list"></div>
+      <div class="modal-actions folder-edit-actions"><button type="button" class="secondary danger-text" id="folder-edit-delete"><svg aria-hidden="true"><use href="#i-trash"/></svg>Excluir pasta</button><button type="button" class="secondary" data-close-modal>Cancelar</button><button type="submit" class="primary">Salvar</button></div>
+    </form>
+  </div>
+
+  <!-- Mover personagem -->
+  <div class="backdrop" id="move-modal" hidden>
+    <form class="modal" id="move-form" aria-labelledby="move-modal-title">
+      <div class="modal-heading"><div><h2 id="move-modal-title">Mover personagem</h2></div><button type="button" class="modal-close" data-close-modal aria-label="Fechar"><svg aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div>
+      <div class="move-destination">
+        <button type="button" id="move-folder-display" class="view-edit-value" aria-expanded="false" aria-controls="move-folder-options">Sem pasta</button>
+        <div id="move-folder-options" class="view-edit-options" hidden></div>
+        <input id="move-folder" type="hidden" value="">
+      </div>
+      <div class="modal-actions"><button type="button" class="secondary" data-close-modal>Cancelar</button><button type="submit" class="primary">Mover</button></div>
+    </form>
+  </div>
+
+  <!-- Confirmação -->
+  <div class="backdrop" id="confirm-modal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+      <div class="modal-heading"><div><h2 id="confirm-title">Confirmar ação</h2><p class="modal-message" id="confirm-message"></p></div><button type="button" class="modal-close" data-close-modal aria-label="Fechar"><svg aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div>
+      <div class="modal-actions"><button type="button" class="secondary" data-close-modal>Cancelar</button><button type="button" class="secondary" id="confirm-merge" hidden>Mesclar</button><button type="button" class="primary danger-button" id="confirm-accept">Confirmar</button></div>
+    </section>
+  </div>
+
+  <!-- Biblioteca de conteúdo -->
+  <div class="backdrop" id="content-modal" hidden>
+    <section class="modal modal-content-library" role="dialog" aria-modal="true" aria-labelledby="content-modal-title">
+      <div class="modal-heading">
+        <h2 id="content-modal-title">Conteúdo</h2>
+        <button type="button" class="modal-close" data-close-modal aria-label="Fechar"><svg aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="content-source-meta" id="content-source-meta"></div>
+      <div class="content-manager-toolbar">
+        <div class="content-kind-tabs" role="tablist" aria-label="Categorias de conteúdo">
+          <button type="button" data-content-kind="powers" role="tab" aria-selected="true">Poderes</button>
+          <button type="button" data-content-kind="rituals" role="tab" aria-selected="false">Rituais</button>
+          <button type="button" data-content-kind="equipment" role="tab" aria-selected="false">Equipamentos</button>
         </div>
-        <div id="settings-tutorial-pane" class="settings-tutorial-pane" data-settings-pane hidden>
-          <section class="panel tutorial-panel">
-            <div class="panel-heading"><h2>Formatação de texto</h2><button class="collapse-toggle" type="button" data-collapse-target="tutorial-formatting-content" aria-expanded="true" aria-label="Esconder Formatação de texto">−</button></div>
-            <div id="tutorial-formatting-content" class="collapsible-content">
-            <p class="tutorial-intro">Use estes códigos nas descrições, poderes, rituais e mensagens do CHAT. A formatação aparece automaticamente depois de salvar ou enviar.</p>
-            <div class="inline-tutorial-list">
-              <article class="inline-tutorial-item"><code># Título</code><div><strong>Títulos</strong><p>Coloque #, ## ou ### no início de uma linha para criar títulos em três níveis.</p></div></article>
-              <article class="inline-tutorial-item"><code>**negrito**</code><div><strong><b>negrito</b></strong><p>Dois asteriscos antes e depois do texto deixam o texto em negrito.</p></div></article>
-              <article class="inline-tutorial-item"><code>*itálico*</code><div><strong><i>itálico</i></strong><p>Um asterisco antes e depois do texto deixa o texto em itálico.</p></div></article>
-              <article class="inline-tutorial-item"><code>[Dano 1d6]</code><div><span class="ability-trait">Dano 1d6</span><p>Colchetes simples criam um traço destacado, igual aos usados em poderes e rituais.</p></div></article>
-              <article class="inline-tutorial-item"><code>~~texto~~</code><div><strong><del>texto</del></strong><p>Dois tils antes e depois deixam o texto tachado. Use crases para <code>código</code>.</p></div></article>
-            </div>
-            </div>
-          </section>
-          <section class="panel tutorial-panel">
-            <div class="panel-heading"><h2>Ferramentas inline</h2><button class="collapse-toggle" type="button" data-collapse-target="tutorial-inline-content" aria-expanded="true" aria-label="Esconder Ferramentas inline">−</button></div>
-            <div id="tutorial-inline-content" class="collapsible-content">
-            <div class="inline-tutorial-list">
-              <article class="inline-tutorial-item"><code>[[https://.../imagem.gif]]</code><div><strong>Imagem ou GIF</strong><p>Insira um link direto para uma imagem ou GIF hospedado em um endereço HTTPS ou HTTP.</p></div></article>
-              <article class="inline-tutorial-item"><code>[[1d10]]</code><div><strong>Rolagem de dados</strong><p>Rola dados d10 no CHAT. Use de [[1d10]] a [[5d10]]. A DT pode ser preenchida no registro depois da rolagem.</p></div></article>
-              <article class="inline-tutorial-item"><code>[[@Percepção]]</code><div><strong>Teste de perícia</strong><p>O @ antes do nome pede uma rolagem usando a quantidade de dados da perícia do token selecionado. Exemplo: [[@Furtividade]].</p></div></article>
-              <article class="inline-tutorial-item"><code>[[Percepção]]</code><div><strong>Referência de perícia</strong><p>Em descrições da ficha, mostra o valor atual da perícia. Use [[Percepção Passiva]] para mostrar o valor passivo. Sem @, isso não faz uma rolagem.</p></div></article>
-              <article class="inline-tutorial-item"><code>[Texto](https://...)</code><div><strong>Link</strong><p>Transforma o texto entre colchetes em um link clicável para um endereço HTTP ou HTTPS.</p></div></article>
-            </div>
-            </div>
-          </section>
-          <section class="panel tutorial-panel">
-            <div class="panel-heading"><h2>Exemplo completo</h2><button class="collapse-toggle" type="button" data-collapse-target="tutorial-example-content" aria-expanded="true" aria-label="Esconder Exemplo completo">−</button></div>
-            <div id="tutorial-example-content" class="collapsible-content">
-            <pre class="tutorial-example-block"><code># Busca na escuridão
-A equipe avança em silêncio. *Algo se move* no corredor.
-[Condição: Escuro] [[@Percepção]]
-[[https://exemplo.com/imagem.gif]]</code></pre>
-            <p class="tutorial-note">As rolagens inline são limitadas a 10 por mensagem. Os links de imagem devem apontar diretamente para o arquivo de imagem ou GIF.</p>
-            </div>
-          </section>
-          <section class="panel tutorial-panel">
-            <div class="panel-heading"><h2>Importar fichas</h2><button class="collapse-toggle" type="button" data-collapse-target="tutorial-import-content" aria-expanded="true" aria-label="Esconder Importar fichas">−</button></div>
-            <div id="tutorial-import-content" class="collapsible-content">
-              <p class="tutorial-intro">Para trazer um personagem para o token selecionado, abra <strong>Opções da ficha → Importar ficha</strong> e escolha um arquivo JSON exportado pela biblioteca A&A Fichas ou um backup JSON que contenha apenas um personagem.</p>
-              <p class="tutorial-intro">Também é possível importar arquivos HTML independentes exportados por versões anteriores da extensão. Eles continuam aceitos para recuperar fichas antigas; a extensão atual não cria novos arquivos HTML.</p>
-              <p class="tutorial-note">A importação aplica os dados ao token atualmente selecionado. A ficha e a imagem do token continuam sendo armazenadas separadamente.</p>
-            </div>
-          </section>
-        </div>
-      </section>
-      <dialog id="weapon-damage-dialog" class="confirm-dialog weapon-damage-dialog" aria-labelledby="weapon-damage-dialog-title">
-        <div class="weapon-damage-dialog-heading"><div><h2 id="weapon-damage-dialog-title">Cálculo de dano</h2><p id="weapon-damage-dialog-subtitle"></p></div><button id="weapon-damage-dialog-close" type="button" class="remove-entry-button remove-icon-button" aria-label="Fechar">×</button></div>
-        <p id="weapon-damage-dialog-status" class="weapon-damage-dialog-status" hidden></p>
-        <div id="weapon-damage-calculation" class="weapon-damage-calculation"></div>
-        <div id="weapon-damage-dialog-total" class="weapon-damage-dialog-total" hidden></div>
-        <div class="confirm-dialog-actions"><button id="weapon-damage-dialog-ok" type="button" class="confirm-secondary">Fechar</button></div>
-      </dialog>
-      <dialog id="reroll-die-dialog" class="confirm-dialog" aria-labelledby="reroll-die-title" aria-describedby="reroll-die-description">
-        <h2 id="reroll-die-title">Alterar resultado do dado</h2>
-        <p id="reroll-die-description">O resultado anterior ficará tachado.</p>
-        <label class="reroll-value-field" for="reroll-die-value">
-          <span>Valor escolhido</span>
-          <input id="reroll-die-value" type="number" min="1" max="10" step="1" inputmode="numeric" placeholder="1–10" />
-        </label>
-        <div class="confirm-dialog-actions">
-          <button id="cancel-reroll-die" type="button" class="confirm-cancel">Cancelar</button>
-          <button id="choose-reroll-value" type="button" class="confirm-secondary">Escolher valor</button>
-          <button id="confirm-reroll-die" type="button" class="confirm-destructive">Rerrolar</button>
-        </div>
-      </dialog>
-      <dialog id="clear-log-dialog" class="confirm-dialog" aria-labelledby="clear-log-title" aria-describedby="clear-log-description">
-          <h2 id="clear-log-title">Limpar o CHAT?</h2>
-          <p id="clear-log-description">Todas as mensagens e reações serão apagadas para os participantes da sala. Esta ação não pode ser desfeita.</p>
-          <div class="confirm-dialog-actions">
-            <button id="cancel-clear-log" type="button" class="confirm-cancel">Cancelar</button>
-            <button id="confirm-clear-log" type="button" class="confirm-destructive">Limpar CHAT</button>
-          </div>
-        </dialog>
-    </main>
-    <script type="module" src="./src/main.js"></script>
-  </body>
+        <label class="content-search"><svg aria-hidden="true"><use href="#i-search"/></svg><input id="content-search" type="search" placeholder="Buscar conteúdo..." autocomplete="off"></label>
+      </div>
+      <div class="content-manager-list" id="content-manager-list" aria-live="polite"></div>
+      <div class="modal-actions content-manager-actions">
+        <button type="button" class="secondary" id="content-export"><svg aria-hidden="true"><use href="#i-download"/></svg>Exportar JSON</button>
+        <button type="button" class="secondary" id="content-import"><svg aria-hidden="true"><use href="#i-upload"/></svg>Importar JSON</button>
+        <button type="button" class="primary" id="content-new"><svg aria-hidden="true"><use href="#i-plus"/></svg>Novo item</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Editar item da biblioteca de conteúdo -->
+  <div class="backdrop" id="content-edit-modal" hidden>
+    <form class="modal modal-content-edit" id="content-edit-form" aria-labelledby="content-edit-title">
+      <div class="modal-heading"><h2 id="content-edit-title">Editar conteúdo</h2><button type="button" class="modal-close" data-close-modal aria-label="Fechar"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
+      <div id="content-edit-fields" class="content-edit-fields"></div>
+      <div class="modal-actions"><button type="button" class="secondary danger-text" id="content-delete" hidden><svg aria-hidden="true"><use href="#i-trash"/></svg>Excluir</button><button type="button" class="secondary" data-close-modal>Cancelar</button><button type="submit" class="primary">Salvar</button></div>
+    </form>
+  </div>
+
+  <!-- Selecionar conteúdo ao adicionar à ficha -->
+  <div class="backdrop" id="content-picker-modal" hidden>
+    <section class="modal modal-content-picker" role="dialog" aria-modal="true" aria-labelledby="content-picker-title">
+      <div class="modal-heading"><h2 id="content-picker-title">Adicionar conteúdo</h2><button type="button" class="modal-close" data-close-modal aria-label="Fechar"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
+      <div class="content-picker-toolbar">
+        <label class="content-search picker-search"><svg aria-hidden="true"><use href="#i-search"/></svg><input id="content-picker-search" type="search" placeholder="Buscar na biblioteca..." autocomplete="off"></label>
+        <button type="button" class="content-picker-descriptions-toggle" id="content-picker-descriptions-toggle" aria-pressed="true" aria-label="Ocultar descrições" title="Ocultar descrições"></button>
+      </div>
+      <div id="content-picker-list" class="content-picker-list" aria-live="polite"></div>
+      <div class="modal-actions"><button type="button" class="secondary" id="content-add-blank">Adicionar em branco</button><button type="button" class="secondary" data-close-modal>Cancelar</button></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="./src/app.js"></script>
+</body>
 </html>

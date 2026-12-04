@@ -1,0 +1,13 @@
+{
+  "name": "A&A Fichas",
+  "short_name": "A&A Fichas",
+  "description": "Biblioteca de personagens de Agentes & Aparições.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090909",
+  "theme_color": "#090909",
+  "icons": [
+    { "src": "./assets/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
